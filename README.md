@@ -1,10 +1,11 @@
 # A.I. Ivory Hub
 
-The content business side of A.I. Ivory: free resources, guides, and the HQ management app. Separate from the portfolio at https://ivorywright-maker.github.io/ai-ivory/.
+A.I. Ivory Hub is a standalone site: free AI resources, guides and packs for creators, plus the HQ management app. It is a separate website from Ivory's portfolio and doesn't link to it.
 
 Live at https://ivorywright-maker.github.io/aiivory-hub/
 
 - `index.html` — free-resources hub / link-in-bio. Edit the `SITE` block at the bottom for the Kit sign-up URL, store URL, and resource links. Empty URLs show "coming soon" / "comment the keyword".
+- `shop.html` — product page for paid packs. Paste the Gumroad/Stan link into the `SHOP` block at the bottom to switch the buy button on.
 - `free/` — free guides (lead magnets): `claude-starter-kit.html` (CLAUDE), `ai-short-film-workflow.html` (FILM).
 - `hq/` — A.I. Ivory HQ (noindex): content pipeline, DM-keyword funnel, offer ladder, course builder, money calculator + ledger, playbook. Data lives in your own browser (localStorage); export backups from Settings.
 

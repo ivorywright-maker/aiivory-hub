@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — A.I. Ivory Hub</title>
+<meta name="description" content="Prompt packs and courses from A.I. Ivory. Claude for Creators: 50 prompts and 3 Claude Project templates for planning, scripting and growing your channel.">
+<meta property="og:title" content="Claude for Creators — A.I. Ivory">
+<meta property="og:description" content="50 prompts and 3 Claude Project templates for creators. $15.">
+<meta name="theme-color" content="#0b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1426;--bg2:#12203d;--line:#24365c;--text:#f3f5f9;--muted:#97a3c0;--accent:#ffb547;--max:1100px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Archivo";font-stretch:125%;font-weight:700;font-size:20px}
+.navl{display:flex;gap:22px;font-size:14px;color:var(--muted)}.navl a:hover,.navl a.on{color:var(--text)}
+.kicker{color:var(--accent);font-size:15px;margin-bottom:12px}
+.lead{color:var(--muted);max-width:640px;margin-top:14px}
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:80px 0 60px}
+.cover{aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#0b1426;position:relative;overflow:hidden;padding:8% 9%;display:flex;flex-direction:column;justify-content:center}
+.cover::before{content:"";position:absolute;width:70%;height:120%;border-radius:50%;background:var(--accent);filter:blur(80px);opacity:.25;top:-60%;right:-25%}
+.cover::after{content:"";position:absolute;width:60%;height:100%;border-radius:50%;background:#3b5bdb;filter:blur(90px);opacity:.25;bottom:-60%;left:-25%}
+.cover .t{color:var(--accent);font-size:clamp(10px,1.1vw,13px);letter-spacing:.16em;text-transform:uppercase;font-weight:600;position:relative}
+.cover h2{font-size:clamp(30px,5vw,62px);margin-top:10px;position:relative}
+.cover .s{display:flex;gap:26px;margin-top:18px;position:relative}
+.cover .s b{display:block;font-family:"Archivo";font-stretch:120%;font-size:clamp(20px,2.6vw,32px);color:var(--accent);line-height:1}
+.cover .s span{font-size:12px;color:#c3cbe0}
+h1{font-size:clamp(36px,5vw,58px)}
+.price{font-family:"Archivo";font-stretch:125%;font-weight:800;font-size:44px;color:var(--accent);margin-top:18px}
+.price small{font-family:"Instrument Sans";font-size:15px;color:var(--muted);font-weight:400;margin-left:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:3px;font-weight:600;font-size:16px;border:1px solid var(--line);transition:transform .2s,border-color .2s;margin-top:22px}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#1a1205;border-color:var(--accent)}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2.sec{font-size:clamp(28px,3.6vw,42px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.card .n{font-family:"Archivo";font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.06em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.two ul{list-style:none}
+.two li{padding:9px 0;border-bottom:1px dashed var(--line);color:#d9deea}
+.two li::before{content:"✓";color:var(--accent);margin-right:10px;font-weight:700}
+.two .no li::before{content:"✕";color:var(--muted)}
+.sample{background:#070e1c;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;margin-top:28px;max-width:820px}
+.sample b{color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sample pre{white-space:pre-wrap;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#e6ebf5;margin-top:8px}
+.faq{margin-top:28px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin-top:8px}
+.next{display:grid;gap:12px;margin-top:30px}
+.o{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.o .p{font-family:"Archivo";font-stretch:125%;font-weight:800;font-size:22px;color:var(--accent)}
+.o p{color:var(--muted);font-size:14.5px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--muted);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.product{grid-template-columns:1fr;padding-top:40px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.o{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span style="color:var(--accent)">Hub</span></a><div class="navl"><a href="./#free">Free</a><a href="shop.html" class="on">Shop</a><a href="./#about">About</a></div></nav></header>
+
+<div class="wrap product" id="claude-pack">
+  <div class="cover" aria-hidden="true"><div class="t">A.I. Ivory · Prompt pack</div><h2>Claude for<br>Creators</h2><div class="s"><div><b>50</b><span>prompts</span></div><div><b>3</b><span>Project templates</span></div><div><b>8</b><span>sections</span></div></div></div>
+  <div>
+    <div class="kicker">Prompt pack · Instant download</div>
+    <h1>Claude for Creators</h1>
+    <p class="lead">Make Claude sound like you and plan, script and repurpose your content in a fraction of the time. 50 copy-paste prompts plus 3 Claude Project templates that teach Claude your brand once, so you stop explaining yourself every chat.</p>
+    <div class="price">$15<small>one-time · PDF + copy-paste text file</small></div>
+    <a class="btn primary" id="buy" href="./#signup">Coming soon: get notified →</a>
+    <p class="small" id="buy-note">Checkout opens soon. Want a taste first? The free <a href="free/claude-starter-kit.html" style="color:var(--accent)">Claude Starter Kit</a> has 10 of the setup steps and prompts.</p>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="kicker">What's inside</div>
+  <h2 class="sec">From blank page to published, every step covered</h2>
+  <div class="grid">
+    <div class="card"><div class="n">TEMPLATES</div><h3>3 Claude Projects</h3><p>Content Studio, Captions & Replies, and Offers: ready-made instructions plus what to upload to each.</p></div>
+    <div class="card"><div class="n">PROMPTS 1–14</div><h3>Plan & Hooks</h3><p>Monthly content maps, series, finding your angle, and hooks that win the first two seconds.</p></div>
+    <div class="card"><div class="n">PROMPTS 15–34</div><h3>Script, Repurpose, Captions</h3><p>60- and 90-second scripts, long-form outlines, one video → five posts, titles, thumbnails, search.</p></div>
+    <div class="card"><div class="n">PROMPTS 35–50</div><h3>Community, Research, Sell</h3><p>Comment replies, fact checks with sources, lead magnets, welcome emails, honest pricing, monthly reviews.</p></div>
+  </div>
+  <div class="sample"><b>Sample · Prompt 21, Talking-head to visual</b><pre>Here's my talking-head script: [paste]. Add a shot list next to it: what should be on screen for every line (screen recording, B-roll, text, finished result) so I'm never just a face talking for more than 5 seconds.</pre></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Is it for you?</div>
+  <h2 class="sec">Built for creators who make their own stuff</h2>
+  <div class="two">
+    <div><h3 style="font-size:18px;margin-bottom:8px">Great fit if you…</h3><ul>
+      <li>post on Instagram, TikTok or YouTube (or want to start)</li>
+      <li>use Claude, or want to, and keep re-explaining yourself</li>
+      <li>want help planning and writing, but in your own voice</li>
+      <li>would rather copy, paste and adjust than learn prompting from scratch</li></ul></div>
+    <div class="no"><h3 style="font-size:18px;margin-bottom:8px">Not for you if you…</h3><ul>
+      <li>want AI to post for you with no input from you</li>
+      <li>are looking for a get-rich-quick system (this isn't one)</li>
+      <li>already have a full prompt library you're happy with</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Questions</div>
+  <h2 class="sec">FAQ</h2>
+  <div class="faq">
+    <details><summary>Do I need a paid Claude plan?</summary><p>No. Every prompt works on a free account, and free accounts can create Claude Projects too (up to five at the time of writing). Paid plans give you more usage and bigger project knowledge.</p></details>
+    <details><summary>What format is it?</summary><p>A 14-page PDF you can read on any device, plus a plain-text file so you can copy prompts without formatting problems.</p></details>
+    <details><summary>Does it work with other AI tools?</summary><p>The prompts work with any chat AI. The Project templates are written for Claude Projects; other tools have similar features (custom instructions), so you can adapt them.</p></details>
+    <details><summary>Can I share it?</summary><p>Use it for your own content and business as much as you like. Please don't resell or post the file publicly.</p></details>
+    <details><summary>Is this made by Anthropic?</summary><p>No. Claude is Anthropic's product; this pack is independent, made by Ivory Wright from his own workflow.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Also coming</div>
+  <h2 class="sec">Go deeper</h2>
+  <div class="next">
+    <div class="o"><div class="p">$47</div><div><h3 style="font-size:18px">Your First AI Short Film</h3><p>Mini-course: one weekend, one finished film.</p></div><span class="tag">Coming soon</span></div>
+    <div class="o"><div class="p">$197</div><div><h3 style="font-size:18px">AI Film Studio</h3><p>The full pipeline, from story and characters to motion, sound and publishing.</p></div><span class="tag">Coming soon</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> A.I. Ivory Hub · Ivory Wright</span><span><a href="./">Hub home</a> · <a href="./#free">Free resources</a></span></div></footer>
+
+<script>
+// ---- Paste the Gumroad (or Stan) product link here to switch the button on. ----
+const SHOP = { claudePackUrl: "" };
+// -------------------------------------------------------------------------------
+(function(){
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const u = SHOP.claudePackUrl;
+  if (/^https:\/\//i.test(u)) {
+    const b = document.getElementById("buy");
+    b.href = u; b.textContent = "Get the pack · $15 →"; b.target = "_blank"; b.rel = "noopener";
+    const n = document.getElementById("buy-note"); n.textContent = "Secure checkout. Instant download after purchase.";
+  }
+})();
+</script>
+</body>
+</html>
