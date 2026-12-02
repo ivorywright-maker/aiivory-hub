@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Made Easy for Seniors — Save money. Stay safe. Ask anything.</title>
+<meta name="description" content="A gentle, hands-on course that helps older adults use a free AI app on their phone to spot scams, find benefits and savings, prepare for doctor visits, find local help and fix small things.">
+<meta property="og:title" content="AI Made Easy for Seniors">
+<meta property="og:description" content="Save money. Stay safe. Ask anything. A patient, large-print course for older adults and their families.">
+<meta name="theme-color" content="#0b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f4ee;color:#16181d;font:20px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0b3d91}
+h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:800;line-height:1.12;color:#0b1426}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:#0b1426;color:#f3f5f9}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:14px;flex-wrap:wrap}
+.logo{font-family:"Archivo";font-stretch:125%;font-weight:700;font-size:20px;color:#f3f5f9;text-decoration:none}
+.logo span{color:#ffb547}
+.navl{display:flex;gap:22px;font-size:17px}.navl a{color:#e3e8f2;text-decoration:none}.navl a:hover{text-decoration:underline}
+.hero{background:#0b1426;color:#f3f5f9;padding:56px 0 64px}
+.hero .kick{color:#ffb547;font-weight:600;font-size:18px}
+.hero h1{color:#fff;font-size:clamp(40px,6vw,64px);margin-top:10px;max-width:14ch}
+.hero .tag{font-family:"Archivo";font-stretch:115%;font-weight:700;font-size:clamp(22px,2.6vw,28px);color:#ffd18a;margin-top:14px}
+.hero p{max-width:640px;margin-top:18px;color:#dfe4ee;font-size:21px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;font-weight:700;font-size:19px;padding:16px 24px;border-radius:12px;text-decoration:none;border:2px solid transparent}
+.btn.gold{background:#ffb547;color:#1a1205}
+.btn.line{border-color:#f3f5f9;color:#f3f5f9}
+.btn.dark{background:#0b1426;color:#fff}
+section{padding:60px 0;border-bottom:2px solid #e4ddd0}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.lead{font-size:21px;max-width:720px;color:#2d313a}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.mod{background:#fff;border:2px solid #e4ddd0;border-radius:16px;padding:22px 24px}
+.mod .n{display:inline-block;background:#0b1426;color:#ffb547;font-family:"Archivo";font-weight:800;border-radius:8px;padding:2px 12px;font-size:17px}
+.mod h3{font-size:23px;margin:10px 0 6px}
+.mod p{font-size:18px;color:#3a3f4a}
+.free{background:#fff4dc;border:3px solid #ffb547;border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:26px}
+.free h3{font-size:26px}
+.free p{font-size:19px;margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.how div{background:#fff;border-radius:16px;padding:22px;border:2px solid #e4ddd0}
+.how b{display:block;font-family:"Archivo";font-stretch:112%;font-size:21px;margin-bottom:6px}
+.how span{font-size:18px;color:#3a3f4a}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.price div{background:#fff;border:2px solid #e4ddd0;border-radius:16px;padding:24px}
+.price .amt{font-family:"Archivo";font-stretch:115%;font-weight:900;font-size:40px;color:#0b1426}
+.price h3{font-size:22px;margin:6px 0}
+.price p{font-size:18px;color:#3a3f4a}
+.price .soon{display:inline-block;margin-top:10px;font-size:15px;font-weight:700;background:#efe9dc;border-radius:20px;padding:3px 12px}
+.org{background:#0b1426;color:#f3f5f9;border-radius:20px;padding:34px;margin-top:10px}
+.org h2{color:#fff}.org p{color:#dfe4ee;font-size:20px;max-width:720px}
+details{background:#fff;border:2px solid #e4ddd0;border-radius:14px;padding:18px 22px;margin-top:12px}
+summary{font-weight:700;font-size:21px;cursor:pointer}
+details p{margin-top:10px;font-size:19px;color:#2d313a}
+footer{padding:34px 0;font-size:16px;color:#4a4f5a}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.small{font-size:16px;color:#4a4f5a;margin-top:16px}
+@media (max-width:820px){.navl a.hide{display:none}.mods,.how,.price{grid-template-columns:1fr}.free{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span>Hub</span></a><div class="navl"><a href="#learn" class="hide">What you'll learn</a><a href="free/scam-shield.html">Free Scam Shield</a><a href="#groups" class="hide">For groups</a></div></nav></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kick">A gentle course for older adults and their families</div>
+  <h1>AI Made Easy for Seniors</h1>
+  <div class="tag">Save money. Stay safe. Ask anything.</div>
+  <p>Learn to use a free AI app on your own phone, one small step at a time. Spot scams, find help and savings you may qualify for, get ready for doctor visits, and fix small problems, all in plain words.</p>
+  <div class="cta"><a class="btn gold" href="free/scam-shield.html">Get the free Scam Shield card</a><a class="btn line" href="#learn">See what you'll learn</a></div>
+</div></div>
+
+<section id="learn"><div class="wrap">
+  <h2>What you'll learn</h2>
+  <p class="lead">Eight short modules. Each lesson is 5 to 8 minutes, shown on a real phone screen, with a large-print card to keep.</p>
+  <div class="mods">
+    <div class="mod"><span class="n">1</span><h3>Meet your helper</h3><p>What AI is, picking one free app, and talking to it with your voice instead of typing. You can't break it.</p></div>
+    <div class="mod"><span class="n">2</span><h3>Stay safe first</h3><p>The golden rules, the family safe word, and how to ask AI "is this a scam?" before you answer.</p></div>
+    <div class="mod"><span class="n">3</span><h3>Health & Medicare</h3><p>Write questions for your doctor, understand a bill or statement in plain words, and know where free Medicare help is.</p></div>
+    <div class="mod"><span class="n">4</span><h3>Money & bills</h3><p>Check what benefits you may qualify for, make a simple budget, and write a polite letter to lower a bill.</p></div>
+    <div class="mod"><span class="n">5</span><h3>Food & everyday savings</h3><p>Plan meals from what's on sale, use store coupons, and find cheaper gas and senior discounts near you.</p></div>
+    <div class="mod"><span class="n">6</span><h3>Help near you</h3><p>Find rides, meals, home help and local services, and check that the answer is right.</p></div>
+    <div class="mod"><span class="n">7</span><h3>Fix it yourself</h3><p>Show AI a photo of the problem, follow simple steps, and know when to stop and call a pro.</p></div>
+    <div class="mod"><span class="n">8</span><h3>Stay connected</h3><p>Write letters and toasts, save family stories, find recipes and hobbies, and video-call the grandkids.</p></div>
+  </div>
+  <div class="free"><div><h3>Start free: the Scam Shield card</h3><p>The rules that stop most scams and who to call, on one large-print page. Print it and keep it by the phone.</p></div><a class="btn dark" href="free/scam-shield.html">Get the card</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it's taught</h2>
+  <p class="lead">Patient, simple, and built for real life. No jargon, no rushing, no question too small.</p>
+  <div class="how">
+    <div><b>Watch, then try</b><span>I show you once, we do it together, then you do it yourself.</span></div>
+    <div><b>Big and clear</b><span>Large print, captions on every video, and a zoomed-in phone screen.</span></div>
+    <div><b>Safe by design</b><span>You'll never be asked for personal numbers. AI is a helper; real people make the final call.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ways to join</h2>
+  <p class="lead">The course opens soon. A free in-person pilot comes first, here in Lenawee County.</p>
+  <div class="price">
+    <div><div class="amt">Free</div><h3>Scam Shield + first 2 lessons</h3><p>Start today and build confidence.</p><span class="soon">Card available now</span></div>
+    <div><div class="amt">$27</div><h3>The full course</h3><p>All 8 modules, a large-print workbook and every take-home card.</p><span class="soon">Coming soon</span></div>
+    <div><div class="amt">$47</div><h3>Family Edition</h3><p>The course plus a "set it up together" guide for a son, daughter or grandchild, and a live Q&A.</p><span class="soon">Coming soon</span></div>
+  </div>
+</div></section>
+
+<section id="groups"><div class="wrap">
+  <div class="org">
+    <h2>Bring it to your group</h2>
+    <p>Senior centers, libraries, churches, credit unions and senior housing: I teach hands-on sessions in small groups, with printed cards for everyone. A free 4-week pilot is starting in Lenawee County.</p>
+    <div class="cta"><a class="btn gold" href="mailto:IvoryWright@gmail.com?subject=AI%20Made%20Easy%20for%20Seniors%20%E2%80%94%20group%20session">Email Ivory</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do I need a computer?</summary><p>No. A smartphone or tablet is enough, and that's what the lessons show.</p></details>
+  <details><summary>Which AI app do I use?</summary><p>The course uses free apps. We pick one together, and you'll learn to talk to it with your voice.</p></details>
+  <details><summary>Is it safe?</summary><p>Yes, if you follow the golden rules: never share your Social Security, Medicare or bank numbers with an AI app or a caller. The course teaches this first.</p></details>
+  <details><summary>Will AI replace my doctor or advisor?</summary><p>No. AI helps you prepare and understand. Your doctor, pharmacist or a free counselor makes the final call.</p></details>
+  <details><summary>I'm buying this for my mom or dad. Which version?</summary><p>The Family Edition. It includes a short guide for you so you can set things up together.</p></details>
+  <p class="small">Educational only. Not medical, legal or financial advice. AI apps can make mistakes, so always confirm important answers with a trusted person or an official source.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> A.I. Ivory Hub · Ivory Wright</span><span><a href="./">Hub home</a> · <a href="free/scam-shield.html">Scam Shield card</a></span></div></footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
