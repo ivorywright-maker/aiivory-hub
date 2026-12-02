@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A.I. Ivory HQ — Content & Funnel Command Center</title>
+<meta name="theme-color" content="#0b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1426;--bg2:#12203d;--bg3:#182a4d;--line:#24365c;--text:#f3f5f9;--muted:#97a3c0;--accent:#ffb547;--good:#5fd39a;--bad:#ff6b5e;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:115%;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:22px}h2{font-size:26px;margin-bottom:6px}h3{font-size:16px;margin-bottom:8px}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--bg2);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{padding:0 10px 18px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.tab{background:none;border:0;color:var(--muted);font:inherit;text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--text);background:var(--bg3);box-shadow:inset 3px 0 0 var(--accent)}
+.tab .n{margin-left:8px;font-size:11px;background:var(--line);border-radius:20px;padding:1px 8px;color:var(--text)}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:10px}
+#save-chip{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:20px;border:1px solid var(--line)}
+#save-chip.bad{border-color:var(--bad);color:var(--bad)}
+main{padding:28px clamp(16px,3vw,40px) 80px;min-width:0}
+.panel{display:none}.panel.on{display:block}
+.sub{color:var(--muted);max-width:760px;margin-bottom:22px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.big{font-family:"Archivo";font-stretch:115%;font-weight:800;font-size:28px;margin-top:4px}
+.bar{height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.done{background:var(--good)}
+.note{font-size:12.5px;color:var(--muted)}
+.warn{border-left:3px solid var(--accent);padding:10px 14px;background:rgba(255,181,71,.07);border-radius:8px;font-size:13.5px;margin:12px 0}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:14px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.btn{background:var(--bg3);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#1a1205;border-color:var(--accent);font-weight:600}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:200px}
+.col h3{display:flex;justify-content:space-between;font-size:14px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-top:9px}
+.item b{display:block;font-size:14px;margin-bottom:4px;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.chip.p{border-color:var(--accent);color:var(--accent)}
+.item .acts{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}
+.tw{overflow-x:auto}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.price{font-family:"Archivo";font-stretch:115%;font-weight:800;font-size:22px;color:var(--accent)}
+.status{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--line)}
+.status.live{border-color:var(--good);color:var(--good)}
+.mod{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:10px}
+.lesson{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lesson input[type=checkbox]{width:auto}
+.lesson span{flex:1;word-break:break-word}
+.lesson span.done{text-decoration:line-through;color:var(--muted)}
+.pb h3{margin-top:22px;color:var(--accent)}
+.pb p,.pb li{color:#d9deea;max-width:820px}
+.pb ul,.pb ol{padding-left:20px;margin:6px 0}
+.pb li{margin:4px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(5,10,20,.7);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:90;overflow-y:auto}
+.modal-bg.on{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(620px,100%)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--accent);padding:10px 18px;border-radius:12px;z-index:99;display:none;max-width:90vw}
+.toast.on{display:block}
+.out{font-family:"Archivo";font-stretch:115%;font-weight:800;font-size:34px;color:var(--good)}
+.mob-tabs{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .mob-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .mob-tabs .tab{white-space:nowrap;padding:8px 12px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .rung{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="mob-tabs" id="mobtabs"></div>
+<div class="app">
+  <aside>
+    <div class="brand"><h1>A.I. Ivory HQ</h1><small>Content → DM → Email → Offer</small></div>
+    <div id="tabs"></div>
+    <div class="side-foot">Your data lives in this browser only.<br><span id="save-chip">Saved</span><br><a href="../">← Free page</a> · <a href="https://ivorywright-maker.github.io/ai-ivory/">Portfolio</a></div>
+  </aside>
+  <main>
+
+  <!-- DASHBOARD -->
+  <section class="panel" id="p-dash">
+    <h2>Dashboard</h2>
+    <p class="sub">Where each channel stands against its monetization gate. Update the numbers weekly from YouTube Studio, TikTok Analytics and Instagram Insights.</p>
+    <div class="grid g4" id="dash-kpis"></div>
+    <h3 style="margin-top:26px">Monetization gates</h3>
+    <div class="grid g3" id="gates"></div>
+    <div class="warn"><b>YouTube is raising the bar on Feb 1, 2027.</b> New channels applying after that date need 1,000 subscribers plus 8,000 public watch hours (12 months) or 20M Shorts views (90 days), up from 4,000 hours / 10M. Plan against the new numbers. The lower "fan funding" tier (memberships, Super Thanks) opens at 500 subscribers + 3 uploads in 90 days + 3,000 hours or 3M Shorts views.</div>
+    <h3 style="margin-top:22px">Update your numbers</h3>
+    <div class="card"><div class="grid g4" id="metric-form"></div><div class="row" style="margin-top:12px"><span class="note" id="metric-updated"></span><span class="spacer"></span><button class="btn pri" id="metric-save">Save numbers</button></div></div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="panel" id="p-content">
+    <div class="row"><h2>Content pipeline</h2><span class="spacer"></span><button class="btn pri" id="add-card">+ New idea</button></div>
+    <p class="sub">Every post moves Idea → Scripted → In production → Ready → Posted. Give every post one DM keyword so it feeds the funnel. "Copy Claude prompt" packages the card for the content-engine skill.</p>
+    <div class="row" style="margin-bottom:12px">
+      <select id="f-pillar" style="width:auto"></select>
+      <select id="f-plat" style="width:auto"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube Shorts</option><option>YouTube</option></select>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- FUNNEL -->
+  <section class="panel" id="p-funnel">
+    <div class="row"><h2>DM funnel</h2><span class="spacer"></span><button class="btn pri" id="add-kw">+ Keyword</button></div>
+    <p class="sub">Viewer comments a keyword → ManyChat DMs them the free resource → the link asks for an email (Kit) → the welcome emails point to one paid offer. Set each keyword up in ManyChat with the same spelling you use here.</p>
+    <div class="card tw"><table><thead><tr><th>Keyword</th><th>Free resource</th><th>Email tag</th><th>Next offer</th><th>Status</th><th></th></tr></thead><tbody id="kw-body"></tbody></table></div>
+    <h3 style="margin-top:26px">Welcome email sequence (default)</h3>
+    <div class="grid g2" id="seq"></div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="panel" id="p-offers">
+    <div class="row"><h2>Offer ladder</h2><span class="spacer"></span><button class="btn pri" id="add-offer">+ Offer</button></div>
+    <p class="sub">What people pay, from free to premium. Ship the cheap rungs first; build the course from the questions people DM you. Prices are starting points from 2026 creator-market ranges, not guarantees.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <!-- COURSE -->
+  <section class="panel" id="p-course">
+    <div class="row"><h2>Course builder</h2><span class="spacer"></span><button class="btn pri" id="add-mod">+ Module</button></div>
+    <p class="sub">Outline the flagship course here. Check lessons off as you record them. Pre-sell with a pilot before recording everything.</p>
+    <div class="card"><div class="grid g2"><div><label>Course title</label><input id="c-title"></div><div><label>Price</label><input id="c-price" type="number" min="0"></div></div><label>Promise (the result a student gets)</label><input id="c-promise"><div class="row" style="margin-top:10px"><span class="note" id="c-progress"></span></div></div>
+    <div id="mods"></div>
+  </section>
+
+  <!-- MONEY -->
+  <section class="panel" id="p-money">
+    <h2>Money</h2>
+    <p class="sub">Model the funnel, then log what actually came in and went out. The defaults are assumptions to replace with your real rates after 30 days.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Funnel calculator</h3><div class="grid g2" id="calc-form"></div></div>
+      <div class="card"><h3>Projected per month</h3><div id="calc-out"></div></div>
+    </div>
+    <div class="row" style="margin-top:26px"><h3 style="margin:0">Ledger</h3><span class="spacer"></span><button class="btn" id="add-led">+ Entry</button></div>
+    <div class="card tw" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="led-body"></tbody></table><div class="row" style="margin-top:12px" id="led-total"></div></div>
+  </section>
+
+  <!-- PLAYBOOK -->
+  <section class="panel pb" id="p-play">
+    <h2>Playbook</h2>
+    <p class="sub">The A.I. Ivory business model on one page.</p>
+    <h3>1 · Positioning</h3>
+    <p>A.I. Ivory is the working virtual-production producer who shows people how to make real things with AI: Claude workflows, AI images and video, short films, Unreal sets. Your edge over generic AI-tip accounts is that you run an actual xR studio, so show your real screen, your real stage and your finished work in every video.</p>
+    <h3>2 · Content pillars</h3>
+    <ol>
+      <li><b>Claude Tips:</b> one workflow per video (projects, skills, artifacts, research, building tools). Hook: show the result first.</li>
+      <li><b>AI Tips:</b> image/video generation, character consistency, prompts, tool comparisons.</li>
+      <li><b>Mini Films:</b> 30–90 s AI shorts (PROMISE, One Wish, Lofi Cafe Bistro). These build the audience; the breakdown video teaches the method.</li>
+      <li><b>Behind the Build:</b> SmartStage, Unreal sets, 3D printing. This is the proof that you know what you're talking about.</li>
+      <li><b>Free Drops:</b> "Comment PROMPTS and I'll send you the pack." Every 3rd post or so.</li>
+    </ol>
+    <h3>3 · The funnel</h3>
+    <ol>
+      <li><b>Short video</b> (Reels, TikTok, Shorts) with one clear tip and a spoken CTA: "Comment FILM and I'll DM you my full workflow."</li>
+      <li><b>ManyChat</b> replies to the comment, sends the DM, and asks for an email to deliver the PDF/Notion/Doc.</li>
+      <li><b>Kit</b> tags the subscriber by keyword and sends the 5-email welcome sequence.</li>
+      <li><b>Email 3–5</b> introduce one paid offer: a $9–19 pack first, the $47 mini-course next, the $197–297 course when it exists.</li>
+      <li><b>YouTube long-form</b> (10–20 min tutorials) builds watch hours and trust; link the free resource in the description and pinned comment.</li>
+    </ol>
+    <h3>4 · What it costs to run (starting lean)</h3>
+    <ul>
+      <li><b>Hosting:</b> GitHub Pages, free. Keep it as a brand + link hub; checkout happens on the store platform, because GitHub's rules don't allow Pages to be used to run an online shop.</li>
+      <li><b>Email:</b> Kit free plan up to 10,000 subscribers (forms, landing pages, broadcasts). Automated sequences need Creator, from $39/mo at 1,000 subscribers.</li>
+      <li><b>DM automation:</b> ManyChat free for 25 contacts/month to test; Pro from $29/mo (billed yearly, 2,500 contacts) once keywords start firing.</li>
+      <li><b>Store/course:</b> Gumroad (no monthly fee, ~10% + $0.50 per sale) to start; Stan Store ($29/mo, no transaction fee, built-in course builder) once you're doing roughly $300+/mo in sales.</li>
+      <li><b>Lean total:</b> $0 to test, about $70–100/mo once the system is fully automated.</li>
+    </ul>
+    <h3>5 · What to charge</h3>
+    <ul>
+      <li><b>Free:</b> cheat sheets, prompt packs, checklists, the free tips themselves.</li>
+      <li><b>$9–19:</b> deep prompt packs, OpenArt/Claude templates, project files.</li>
+      <li><b>$27–47:</b> mini-course: one result in a weekend (e.g. "Your first AI short film").</li>
+      <li><b>$197–297:</b> flagship self-paced course (e.g. "AI Film Studio: idea → character-locked shots → edit → publish").</li>
+      <li><b>$497+:</b> live cohort / workshop, or studio consulting for virtual-production teams.</li>
+    </ul>
+    <h3>6 · Rules that protect monetization</h3>
+    <ul>
+      <li><b>No templated slop.</b> YouTube won't monetize mass-produced, repetitive or template-made content, and the policy applies to the whole channel. Your voice, your screen, your opinion in every video.</li>
+      <li><b>Label realistic AI.</b> Use YouTube's altered/synthetic content toggle, TikTok's AI-generated label, and Meta's "AI info" label when AI footage looks real.</li>
+      <li><b>Disclose deals.</b> #ad or the platform's paid-partnership tag on anything sponsored or affiliate.</li>
+      <li><b>TikTok Creator Rewards</b> pays only on videos of 1 minute or longer once you have 10,000 followers and 100,000 views in 30 days. Make some tips 60–90 s on purpose.</li>
+    </ul>
+    <h3>7 · Weekly rhythm</h3>
+    <ul>
+      <li><b>Mon:</b> plan 5 shorts + 1 long video in the Content board; run each through the content-engine skill.</li>
+      <li><b>Tue–Wed:</b> record and generate (A.I. Ivory app + OpenArt for visuals).</li>
+      <li><b>Thu:</b> edit, captions, thumbnails; set up any new keyword in ManyChat.</li>
+      <li><b>Daily:</b> post 1 short across all three platforms; reply to comments for 15 minutes.</li>
+      <li><b>Sun:</b> update Dashboard numbers; log money; move what worked to the top of next week.</li>
+    </ul>
+    <h3>8 · How the pieces fit</h3>
+    <p><b>A.I. Ivory app</b> (the Claude artifact) stays the production studio: storyboards, captions, OpenArt generation. <b>HQ</b> (this page) is the business side: what to post, which keyword it feeds, what it sells, what it earned. <b>Skills</b> (content engine, funnel builder, course builder) are how Claude writes scripts, DM flows, emails and course outlines in your format, and their JSON output pastes into HQ via Settings → Import from Claude.</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="p-set">
+    <h2>Settings & backup</h2>
+    <p class="sub">Everything is stored in this browser. Export often, and before clearing browser data or switching computers.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Backup</h3><div class="row"><button class="btn pri" id="exp">Export backup (.json)</button><label class="btn" style="margin:0;color:var(--text)">Restore from file<input type="file" id="imp-file" accept="application/json,.json" hidden></label></div><p class="note" style="margin-top:10px" id="bk-note"></p></div>
+      <div class="card"><h3>Public links</h3><label>Store URL (Gumroad / Stan)</label><input id="s-store" placeholder="https://"><label>Kit landing page URL (email sign-up)</label><input id="s-kit" placeholder="https://…kit.com/…"><div class="row" style="margin-top:10px"><button class="btn" id="s-save">Save</button><span class="note">Also paste both into the SITE block at the bottom of the hub's index.html.</span></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Import from Claude</h3><p class="note">Paste the JSON block the content-engine, funnel or course skill gives you. Accepts <code>{"cards":[…]}</code>, <code>{"keywords":[…]}</code>, <code>{"offers":[…]}</code>, <code>{"course":{…}}</code>, or a bare array of cards. Items are added, nothing is overwritten.</p><textarea id="imp-text" style="min-height:140px;margin-top:8px" placeholder='{"cards":[{"title":"…","pillar":"Claude Tips","platforms":["Instagram","TikTok"],"hook":"…","keyword":"CLAUDE"}]}'></textarea><div class="row" style="margin-top:10px"><button class="btn pri" id="imp-go">Import</button><span class="note" id="imp-note"></span></div></div>
+    <div class="card" style="margin-top:14px"><h3>Reset</h3><p class="note">Clears everything in HQ and reloads the starter examples.</p><div class="row" style="margin-top:10px" id="reset-row"><button class="btn danger" id="reset">Reset HQ…</button></div></div>
+  </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal"><div class="modal" id="modal-body"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY = "aiivory-hq:v1";
+const STAGES = ["Idea","Scripted","In production","Ready","Posted"];
+const PLATS = ["Instagram","TikTok","YouTube Shorts","YouTube"];
+const FORMATS = ["Short (≤60s)","Short (60–90s)","Long video","Carousel","Story","Live"];
+const PILLARS = ["Claude Tips","AI Tips","Mini Films","Behind the Build","Free Drops"];
+const TIERS = ["Free","Low ($9–19)","Mini ($27–47)","Flagship ($197–297)","Premium ($497+)","Recurring"];
+const OFFER_STATUS = ["Idea","Building","Live","Retired"];
+const KW_STATUS = ["Planned","Live in ManyChat","Paused"];
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+function txt(v, d){ return (typeof v === "string") ? v : (typeof v === "number" && isFinite(v) ? String(v) : (d === undefined ? "" : d)); }
+function num(v, d){ const n = typeof v === "number" ? v : parseFloat(v); return isFinite(n) ? n : d; }
+function oneOf(v, list, d){ return list.indexOf(v) >= 0 ? v : d; }
+function arr(v){ return Array.isArray(v) ? v : []; }
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "on") { for (const ev in v) el.addEventListener(ev, v[ev]); }
+    else if (k === "class") el.className = v;
+    else if (k === "value") el.value = v;
+    else if (k === "checked") el.checked = !!v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) { if (kid === null || kid === undefined || kid === false) continue; el.append(kid instanceof Node ? kid : document.createTextNode(String(kid))); }
+  return el;
+}
+function money(n){ return "$" + (Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}); }
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
+
+// ---------- normalisation (every loaded field rebuilt, never trusted) ----------
+function normCard(c){
+  c = (c && typeof c === "object") ? c : {};
+  const plats = arr(c.platforms).filter(p => PLATS.indexOf(p) >= 0);
+  return { id: txt(c.id) || uid(), title: txt(c.title).trim() || "Untitled idea", pillar: txt(c.pillar).trim() || "AI Tips",
+    platforms: plats.length ? plats : ["Instagram","TikTok","YouTube Shorts"], format: oneOf(c.format, FORMATS, FORMATS[0]),
+    stage: oneOf(c.stage, STAGES, "Idea"), hook: txt(c.hook), keyword: txt(c.keyword).trim().toUpperCase(), due: txt(c.due),
+    script: txt(c.script), notes: txt(c.notes), link: txt(c.link) };
+}
+function normKw(k){
+  k = (k && typeof k === "object") ? k : {};
+  return { id: txt(k.id) || uid(), keyword: txt(k.keyword).trim().toUpperCase() || "KEYWORD", magnet: txt(k.magnet), magnetUrl: txt(k.magnetUrl),
+    tag: txt(k.tag), next: txt(k.next), status: oneOf(k.status, KW_STATUS, "Planned") };
+}
+function normOffer(o){
+  o = (o && typeof o === "object") ? o : {};
+  return { id: txt(o.id) || uid(), name: txt(o.name).trim() || "Untitled offer", tier: oneOf(o.tier, TIERS, "Low ($9–19)"), price: Math.max(0, num(o.price, 0)),
+    platform: txt(o.platform), url: txt(o.url), status: oneOf(o.status, OFFER_STATUS, "Idea"), desc: txt(o.desc) };
+}
+function normCourse(c){
+  c = (c && typeof c === "object") ? c : {};
+  return { title: txt(c.title), promise: txt(c.promise), price: Math.max(0, num(c.price, 0)),
+    modules: arr(c.modules).map(m => { m = (m && typeof m === "object") ? m : {}; return { id: txt(m.id) || uid(), title: txt(m.title).trim() || "Module",
+      lessons: arr(m.lessons).map(l => { l = (l && typeof l === "object") ? l : {title: txt(l)}; return { id: txt(l.id) || uid(), title: txt(l.title).trim() || "Lesson", done: l.done === true }; }) }; }) };
+}
+function normLed(l){
+  l = (l && typeof l === "object") ? l : {};
+  return { id: txt(l.id) || uid(), date: txt(l.date) || today(), kind: oneOf(l.kind, ["income","expense"], "income"), source: txt(l.source), amount: Math.abs(num(l.amount, 0)), note: txt(l.note) };
+}
+function normMetrics(m){
+  m = (m && typeof m === "object") ? m : {};
+  const f = k => Math.max(0, num(m[k], 0));
+  return { ytSubs:f("ytSubs"), ytHours:f("ytHours"), ytShorts90:f("ytShorts90"), ytUploads90:f("ytUploads90"), ttFollowers:f("ttFollowers"), ttViews30:f("ttViews30"), igFollowers:f("igFollowers"), emails:f("emails"), updated: txt(m.updated) };
+}
+function normCalc(c){
+  c = (c && typeof c === "object") ? c : {};
+  const d = DEFAULT_CALC;
+  const o = {}; for (const k in d) o[k] = Math.max(0, num(c[k], d[k]));
+  return o;
+}
+function today(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+const DEFAULT_CALC = { views: 100000, commentPct: 0.5, emailPct: 40, buyPct: 2, price: 47, tools: 70 };
+
+function seed(){
+  return {
+    v: 1,
+    metrics: normMetrics({}),
+    pillars: PILLARS.slice(),
+    cards: [
+      {title:"Claude Projects in 60 seconds: give Claude a permanent memory for one job", pillar:"Claude Tips", keyword:"CLAUDE", hook:"Stop re-explaining yourself to Claude every chat.", format:"Short (60–90s)"},
+      {title:"Same character in every AI shot (my @ivory lock method)", pillar:"AI Tips", keyword:"CHARACTER", hook:"Your AI character keeps changing faces. Here's the fix.", format:"Short (≤60s)"},
+      {title:"PROMISE: 90-second AI anime short + 'how I made it' follow-up", pillar:"Mini Films", keyword:"FILM", hook:"I made this anime short with AI in one weekend.", format:"Short (60–90s)"},
+      {title:"Real LED stage vs. AI background — can you tell?", pillar:"Behind the Build", keyword:"STAGE", hook:"One of these is a $500K LED stage. One is AI.", format:"Short (≤60s)"},
+      {title:"Free: my 25 Claude prompts for creators", pillar:"Free Drops", keyword:"PROMPTS", hook:"Comment PROMPTS and I'll send you all 25.", format:"Carousel"},
+      {title:"Full tutorial: make an AI short film from idea to upload (long-form)", pillar:"Mini Films", keyword:"FILM", platforms:["YouTube"], format:"Long video"}
+    ].map(normCard),
+    keywords: [
+      {keyword:"CLAUDE", magnet:"Claude Starter Kit (Projects + 10 prompts) — PDF", tag:"claude", next:"Claude for Creators prompt pack ($15)"},
+      {keyword:"PROMPTS", magnet:"25 Claude prompts for creators — PDF", tag:"prompts", next:"Claude for Creators prompt pack ($15)"},
+      {keyword:"FILM", magnet:"AI Short Film Workflow checklist — PDF", tag:"film", next:"Your First AI Short Film mini-course ($47)"},
+      {keyword:"CHARACTER", magnet:"Character consistency cheat sheet — PDF", tag:"film", next:"Your First AI Short Film mini-course ($47)"},
+      {keyword:"STAGE", magnet:"Virtual production starter guide — PDF", tag:"vp", next:"Studio consulting call"}
+    ].map(normKw),
+    offers: [
+      {name:"Free cheat sheets & prompt packs", tier:"Free", price:0, platform:"Kit", status:"Building", desc:"Delivered by DM keyword + email. Builds the list."},
+      {name:"Claude for Creators prompt pack", tier:"Low ($9–19)", price:15, platform:"Gumroad", desc:"50 tested prompts + 3 Project templates for scripting, captions and planning."},
+      {name:"Your First AI Short Film (mini-course)", tier:"Mini ($27–47)", price:47, platform:"Gumroad / Stan", desc:"One weekend: concept → character-locked shots → edit → publish."},
+      {name:"AI Film Studio (flagship course)", tier:"Flagship ($197–297)", price:197, platform:"Stan", desc:"Full pipeline: storytelling, Claude + OpenArt, consistency, sound, editing, publishing and growth."},
+      {name:"Live cohort / studio consulting", tier:"Premium ($497+)", price:497, platform:"Stan booking", desc:"Small-group live build or virtual-production consulting for teams."}
+    ].map(normOffer),
+    course: normCourse({ title:"AI Film Studio", price:197, promise:"Make a finished, character-consistent AI short film you're proud to post.",
+      modules:[
+        {title:"1 · Story first", lessons:["The 60-second story shape","Writing with Claude: beat sheet to shot list","Picking a look you can repeat"]},
+        {title:"2 · Characters that stay the same", lessons:["Building a character sheet","Reference-locked generation","Fixing drift"]},
+        {title:"3 · Shots to motion", lessons:["Image-to-video basics","Camera moves that sell it","Budgeting credits"]},
+        {title:"4 · Sound & edit", lessons:["Music with Suno","Voice and SFX","Cutting in Resolve/CapCut"]},
+        {title:"5 · Publish & grow", lessons:["Hooks and captions","AI labeling and platform rules","Turning one film into ten posts"]}
+      ].map(m => ({title:m.title, lessons:m.lessons.map(t=>({title:t}))})) }),
+    ledger: [],
+    calc: normCalc({}),
+    settings: { store: "", kit: "" }
+  };
+}
+function normState(s){
+  if (!s || typeof s !== "object") return seed();
+  const base = seed();
+  const pillars = arr(s.pillars).map(p => txt(p).trim()).filter(Boolean);
+  return {
+    v: 1,
+    metrics: normMetrics(s.metrics),
+    pillars: pillars.length ? pillars : base.pillars,
+    cards: Array.isArray(s.cards) ? s.cards.map(normCard) : base.cards,
+    keywords: Array.isArray(s.keywords) ? s.keywords.map(normKw) : base.keywords,
+    offers: Array.isArray(s.offers) ? s.offers.map(normOffer) : base.offers,
+    course: s.course ? normCourse(s.course) : base.course,
+    ledger: arr(s.ledger).map(normLed),
+    calc: normCalc(s.calc),
+    settings: { store: txt(s.settings && s.settings.store), kit: txt(s.settings && s.settings.kit) }
+  };
+}
+
+// ---------- storage (fails soft; a failed write is reported, never hidden) ----------
+let canStore = true;
+function load(){
+  try { const raw = window.localStorage.getItem(KEY); if (!raw) return seed(); return normState(JSON.parse(raw)); }
+  catch(e){ canStore = false; return seed(); }
+}
+let S = load();
+function save(){
+  const chip = $("#save-chip");
+  try { window.localStorage.setItem(KEY, JSON.stringify(S)); chip.textContent = "Saved"; chip.classList.remove("bad"); canStore = true; return true; }
+  catch(e){ canStore = false; chip.textContent = "Not saving — export a backup"; chip.classList.add("bad"); return false; }
+}
+
+// ---------- tabs ----------
+const TABS = [["dash","Dashboard"],["content","Content"],["funnel","DM funnel"],["offers","Offers"],["course","Course"],["money","Money"],["play","Playbook"],["set","Settings"]];
+let current = "dash";
+function counts(){ return { content: S.cards.filter(c=>c.stage!=="Posted").length, funnel: S.keywords.length, offers: S.offers.length }; }
+function renderTabs(){
+  const c = counts();
+  [$("#tabs"), $("#mobtabs")].forEach(box => {
+    box.textContent = "";
+    TABS.forEach(([id,label]) => box.append(h("button",{class:"tab"+(current===id?" on":""), on:{click:()=>go(id)}}, label, c[id] ? h("span",{class:"n"}, c[id]) : null)));
+  });
+}
+function go(id){
+  current = id;
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-"+id));
+  renderTabs(); render();
+  try { history.replaceState(null,"","#"+id); } catch(e){}
+  window.scrollTo(0,0);
+}
+
+// ---------- modal (in-page; no window.confirm/alert) ----------
+function openModal(title, fields, onSave, extra){
+  const body = $("#modal-body"); body.textContent = "";
+  const inputs = {};
+  body.append(h("h2",null,title));
+  fields.forEach(f => {
+    let el;
+    if (f.type === "select") el = h("select",null, f.options.map(o => h("option",{value:o, selected: o===f.value ? "selected" : null}, o)));
+    else if (f.type === "multi") {
+      el = h("div",{class:"row"}, f.options.map(o => h("label",{style:"margin:0;display:flex;gap:6px;align-items:center;color:var(--text);font-size:13px"}, h("input",{type:"checkbox",style:"width:auto",value:o,checked: f.value.indexOf(o)>=0}), o)));
+    }
+    else if (f.type === "textarea") el = h("textarea",{value:f.value||""});
+    else el = h("input",{type:f.type||"text", value: f.value === undefined ? "" : f.value, placeholder: f.ph || null, min: f.type==="number" ? "0" : null, step: f.step || null});
+    if (f.type === "textarea") el.value = f.value || "";
+    inputs[f.key] = el;
+    body.append(h("label",null,f.label), el);
+  });
+  const done = h("button",{class:"btn pri", on:{click:()=>{
+    const out = {};
+    fields.forEach(f => {
+      const el = inputs[f.key];
+      if (f.type === "multi") out[f.key] = Array.from(el.querySelectorAll("input:checked")).map(i=>i.value);
+      else out[f.key] = el.value;
+    });
+    onSave(out); closeModal();
+  }}}, "Save");
+  body.append(h("div",{class:"row",style:"margin-top:18px"}, extra || null, h("span",{class:"spacer"}), h("button",{class:"btn", on:{click:closeModal}},"Cancel"), done));
+  $("#modal").classList.add("on");
+  const first = body.querySelector("input,textarea,select"); if (first) first.focus();
+}
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// two-step delete button: first tap arms, second tap deletes
+function delBtn(onDel, label){
+  const b = h("button",{class:"btn sm danger"}, label || "Delete");
+  let armed = false, t;
+  b.addEventListener("click", () => {
+    if (!armed){ armed = true; b.textContent = "Tap again"; t = setTimeout(()=>{ armed=false; b.textContent = label || "Delete"; }, 2500); return; }
+    clearTimeout(t); onDel();
+  });
+  return b;
+}
+
+// ---------- DASHBOARD ----------
+const METRIC_FIELDS = [["ytSubs","YouTube subscribers"],["ytHours","YT public watch hours (12 mo)"],["ytShorts90","YT Shorts views (90 days)"],["ytUploads90","YT uploads (90 days)"],["ttFollowers","TikTok followers"],["ttViews30","TikTok views (30 days)"],["igFollowers","Instagram followers"],["emails","Email subscribers"]];
+function gateCard(title, rows, note){
+  const allMet = rows.every(r => r[1] >= r[2]);
+  return h("div",{class:"card"}, h("h3",null, title, allMet ? h("span",{class:"status live",style:"margin-left:8px"},"Eligible") : null),
+    rows.map(([lab,val,goal]) => { const pct = Math.min(100, goal ? val/goal*100 : 0); return h("div",{style:"margin-top:8px"},
+      h("div",{class:"row note"}, h("span",null,lab), h("span",{class:"spacer"}), h("span",null, Math.round(val).toLocaleString()+" / "+goal.toLocaleString())),
+      h("div",{class:"bar"}, h("i",{class: pct>=100?"done":"", style:"width:"+pct.toFixed(1)+"%"}))); }),
+    note ? h("p",{class:"note",style:"margin-top:8px"}, note) : null);
+}
+function renderDash(){
+  const m = S.metrics;
+  const posted = S.cards.filter(c=>c.stage==="Posted").length, ready = S.cards.filter(c=>c.stage==="Ready").length;
+  const liveOffers = S.offers.filter(o=>o.status==="Live").length;
+  const month = today().slice(0,7);
+  const inc = S.ledger.filter(l=>l.kind==="income" && l.date.slice(0,7)===month).reduce((a,l)=>a+l.amount,0);
+  const exp = S.ledger.filter(l=>l.kind==="expense" && l.date.slice(0,7)===month).reduce((a,l)=>a+l.amount,0);
+  const k = $("#dash-kpis"); k.textContent = "";
+  [["Ready to post", ready],["Posted (all time)", posted],["Live offers", liveOffers],["Net this month", money(inc-exp)]]
+    .forEach(([l,v]) => k.append(h("div",{class:"card"}, h("div",{class:"k"},l), h("div",{class:"big"}, v))));
+  const g = $("#gates"); g.textContent = "";
+  const ytLong = m.ytHours >= 4000, ytShort = m.ytShorts90 >= 10000000;
+  g.append(gateCard("YouTube · fan funding", [["Subscribers",m.ytSubs,500],["Uploads (90 days)",m.ytUploads90,3],["Watch hours",m.ytHours,3000]], "Or 3M Shorts views in 90 days instead of watch hours. Unlocks memberships, Super Thanks, Shopping."));
+  g.append(gateCard("YouTube · ad revenue", [["Subscribers",m.ytSubs,1000],["Watch hours (Feb 2027 rule)",m.ytHours,8000],["Shorts views 90d (alt. route)",m.ytShorts90,20000000]], (ytLong||ytShort) ? "You've hit the current bar (4,000 h / 10M Shorts). Apply before Feb 1, 2027." : "Need subscribers + EITHER watch hours OR Shorts views. Shorts-feed hours don't count toward watch hours."));
+  g.append(gateCard("TikTok · Creator Rewards", [["Followers",m.ttFollowers,10000],["Views (30 days)",m.ttViews30,100000]], "Only videos 1 minute or longer earn."));
+  g.append(gateCard("Instagram", [["Followers → Gifts",m.igFollowers,500],["Followers → Subscriptions",m.igFollowers,10000]], "Brand deals don't need a threshold: a media kit and engagement matter more."));
+  g.append(gateCard("Email list (your own audience)", [["Subscribers",m.emails,1000]], "The list is the one audience no algorithm can take. Kit is free up to 10,000."));
+  const f = $("#metric-form"); f.textContent = "";
+  METRIC_FIELDS.forEach(([key,lab]) => f.append(h("div",null, h("label",null,lab), h("input",{type:"number",min:"0",id:"m-"+key,value:String(m[key])}))));
+  $("#metric-updated").textContent = m.updated ? "Last updated " + m.updated : "Not updated yet.";
+}
+$("#metric-save").addEventListener("click", () => {
+  const n = {}; METRIC_FIELDS.forEach(([key]) => n[key] = $("#m-"+key).value);
+  n.updated = today(); S.metrics = normMetrics(n); save(); renderDash(); toast("Numbers saved");
+});
+
+// ---------- CONTENT ----------
+let fPillar = "", fPlat = "";
+function cardFields(c){
+  return [
+    {key:"title",label:"Title / idea",value:c.title},
+    {key:"pillar",label:"Pillar",type:"select",options:S.pillars,value:c.pillar},
+    {key:"platforms",label:"Platforms",type:"multi",options:PLATS,value:c.platforms},
+    {key:"format",label:"Format",type:"select",options:FORMATS,value:c.format},
+    {key:"stage",label:"Stage",type:"select",options:STAGES,value:c.stage},
+    {key:"hook",label:"Hook (first 2 seconds)",value:c.hook},
+    {key:"keyword",label:"DM keyword (comment trigger)",value:c.keyword,ph:"e.g. FILM"},
+    {key:"due",label:"Post date",type:"date",value:c.due},
+    {key:"script",label:"Script / beats",type:"textarea",value:c.script},
+    {key:"notes",label:"Notes",type:"textarea",value:c.notes},
+    {key:"link",label:"Posted link",value:c.link,ph:"https://"}
+  ];
+}
+function editCard(id){
+  const isNew = !id;
+  const c = isNew ? Object.assign(normCard({}), {title:""}) : S.cards.find(x=>x.id===id);
+  if (!c) return;
+  openModal(isNew ? "New content idea" : "Edit content", cardFields(c), vals => {
+    const next = normCard(Object.assign({}, c, vals, {id:c.id}));
+    if (isNew) S.cards.unshift(next); else S.cards = S.cards.map(x => x.id===c.id ? next : x);
+    ensureKeyword(next.keyword); save(); render(); renderTabs();
+  }, isNew ? null : delBtn(() => { S.cards = S.cards.filter(x=>x.id!==c.id); save(); closeModal(); render(); renderTabs(); }));
+}
+function ensureKeyword(kw){
+  if (!kw) return;
+  if (!S.keywords.some(k => k.keyword === kw)) { S.keywords.push(normKw({keyword:kw})); toast("Added "+kw+" to the DM funnel: fill in its free resource"); }
+}
+function moveCard(id, dir){
+  const c = S.cards.find(x=>x.id===id); if (!c) return;
+  const i = STAGES.indexOf(c.stage) + dir; if (i<0 || i>=STAGES.length) return;
+  c.stage = STAGES[i]; save(); renderBoard(); renderTabs();
+}
+function claudePrompt(c){
+  const kw = S.keywords.find(k=>k.keyword===c.keyword);
+  return ["Use the ai-ivory-content-engine skill.",
+    "Idea: "+c.title, "Pillar: "+c.pillar, "Platforms: "+c.platforms.join(", "), "Format: "+c.format,
+    c.hook ? "Draft hook: "+c.hook : "",
+    c.keyword ? "DM keyword: "+c.keyword + (kw && kw.magnet ? " → sends: "+kw.magnet : "") : "DM keyword: suggest one",
+    c.notes ? "Notes: "+c.notes : "",
+    "Return the script, on-screen text, caption per platform, and the HQ JSON card."].filter(Boolean).join("\n");
+}
+function copyText(t){
+  const done = () => toast("Copied: paste it into Claude");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done));
+  else fallbackCopy(t, done);
+}
+function fallbackCopy(t, done){
+  const ta = h("textarea",{style:"position:fixed;top:-1000px"}); ta.value = t; document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+  ta.remove(); ok ? done() : toast("Copy blocked by the browser: open the card and copy by hand");
+}
+function renderBoard(){
+  const b = $("#board"); b.textContent = "";
+  const list = S.cards.filter(c => (!fPillar || c.pillar===fPillar) && (!fPlat || c.platforms.indexOf(fPlat)>=0));
+  STAGES.forEach((st, si) => {
+    const items = list.filter(c=>c.stage===st);
+    b.append(h("div",{class:"col"}, h("h3",null, st, h("span",{class:"note"}, items.length)),
+      items.map(c => h("div",{class:"item"},
+        h("b",null,c.title),
+        h("div",{class:"chips"}, h("span",{class:"chip p"},c.pillar), c.keyword ? h("span",{class:"chip"},"💬 "+c.keyword) : null, h("span",{class:"chip"},c.format), c.due ? h("span",{class:"chip"},c.due) : null),
+        h("div",{class:"chips"}, c.platforms.map(p => h("span",{class:"chip"},p))),
+        h("div",{class:"acts"},
+          si>0 ? h("button",{class:"btn sm","aria-label":"Move back", on:{click:()=>moveCard(c.id,-1)}},"←") : null,
+          si<STAGES.length-1 ? h("button",{class:"btn sm","aria-label":"Move forward", on:{click:()=>moveCard(c.id,1)}},"→") : null,
+          h("button",{class:"btn sm", on:{click:()=>editCard(c.id)}},"Edit"),
+          h("button",{class:"btn sm", on:{click:()=>copyText(claudePrompt(c))}},"Copy Claude prompt"))))));
+  });
+}
+function renderContentFilters(){
+  const sel = $("#f-pillar"); sel.textContent = "";
+  sel.append(h("option",{value:""},"All pillars"), S.pillars.map(p => h("option",{value:p, selected: p===fPillar ? "selected" : null},p)));
+}
+$("#f-pillar").addEventListener("change", e => { fPillar = e.target.value; renderBoard(); });
+$("#f-plat").addEventListener("change", e => { fPlat = e.target.value; renderBoard(); });
+$("#add-card").addEventListener("click", () => editCard(null));
+
+// ---------- FUNNEL ----------
+function editKw(id){
+  const isNew = !id; const k = isNew ? normKw({}) : S.keywords.find(x=>x.id===id); if (!k) return;
+  openModal(isNew ? "New DM keyword" : "Edit keyword", [
+    {key:"keyword",label:"Keyword (what viewers comment)",value:isNew?"":k.keyword,ph:"FILM"},
+    {key:"magnet",label:"Free resource they get",value:k.magnet},
+    {key:"magnetUrl",label:"Resource / opt-in link",value:k.magnetUrl,ph:"https://"},
+    {key:"tag",label:"Kit tag",value:k.tag},
+    {key:"next",label:"Next paid offer to pitch",value:k.next},
+    {key:"status",label:"Status",type:"select",options:KW_STATUS,value:k.status}
+  ], vals => {
+    const next = normKw(Object.assign({}, k, vals, {id:k.id}));
+    const dupe = S.keywords.some(x => x.keyword===next.keyword && x.id!==next.id);
+    if (dupe) { toast(next.keyword+" already exists: one keyword, one flow"); return; }
+    if (isNew) S.keywords.push(next); else S.keywords = S.keywords.map(x => x.id===k.id ? next : x);
+    save(); renderFunnel(); renderTabs();
+  }, isNew ? null : delBtn(() => { S.keywords = S.keywords.filter(x=>x.id!==k.id); save(); closeModal(); renderFunnel(); renderTabs(); }));
+}
+function renderFunnel(){
+  const tb = $("#kw-body"); tb.textContent = "";
+  if (!S.keywords.length) tb.append(h("tr",null,h("td",{colspan:"6",class:"note"},"No keywords yet.")));
+  S.keywords.forEach(k => {
+    const used = S.cards.filter(c=>c.keyword===k.keyword).length;
+    tb.append(h("tr",null,
+      h("td",null,h("b",null,k.keyword), h("div",{class:"note"}, used+" post"+(used===1?"":"s"))),
+      h("td",null, k.magnetUrl ? h("a",{href:k.magnetUrl,target:"_blank",rel:"noopener"}, k.magnet || k.magnetUrl) : (k.magnet || h("span",{class:"note"},"— not set"))),
+      h("td",null,k.tag || "—"), h("td",null,k.next || "—"),
+      h("td",null,h("span",{class:"status"+(k.status==="Live in ManyChat"?" live":"")},k.status)),
+      h("td",null,h("button",{class:"btn sm", on:{click:()=>editKw(k.id)}},"Edit"))));
+  });
+  const seq = $("#seq"); seq.textContent = "";
+  [["Email 1 · Day 0","Deliver the free resource. One line on who you are. Ask them to reply with what they're trying to make (replies boost deliverability and tell you what course to build)."],
+   ["Email 2 · Day 2","Your best quick win on the same topic, with one screenshot. No pitch."],
+   ["Email 3 · Day 4","Behind the scenes: a real project (SmartStage, a short film) and the lesson from it. Soft mention of the low-price pack."],
+   ["Email 4 · Day 6","The pitch: what the paid offer does, who it's for, price, link. One offer only."],
+   ["Email 5 · Day 8","Answer the top objection (\"I'm not technical\", \"no time\"), last call on the offer, invite them to follow on YouTube."]]
+   .forEach(([t,d]) => seq.append(h("div",{class:"card"}, h("h3",null,t), h("p",{class:"note"},d))));
+}
+$("#add-kw").addEventListener("click", () => editKw(null));
+
+// ---------- OFFERS ----------
+function editOffer(id){
+  const isNew = !id; const o = isNew ? normOffer({}) : S.offers.find(x=>x.id===id); if (!o) return;
+  openModal(isNew ? "New offer" : "Edit offer", [
+    {key:"name",label:"Name",value:isNew?"":o.name},
+    {key:"tier",label:"Tier",type:"select",options:TIERS,value:o.tier},
+    {key:"price",label:"Price (USD)",type:"number",value:o.price,step:"1"},
+    {key:"platform",label:"Sold on",value:o.platform,ph:"Gumroad, Stan, Kit…"},
+    {key:"url",label:"Link",value:o.url,ph:"https://"},
+    {key:"status",label:"Status",type:"select",options:OFFER_STATUS,value:o.status},
+    {key:"desc",label:"What it is",type:"textarea",value:o.desc}
+  ], vals => {
+    const next = normOffer(Object.assign({}, o, vals, {id:o.id}));
+    if (isNew) S.offers.push(next); else S.offers = S.offers.map(x => x.id===o.id ? next : x);
+    S.offers.sort((a,b)=>a.price-b.price); save(); renderOffers(); renderTabs();
+  }, isNew ? null : delBtn(() => { S.offers = S.offers.filter(x=>x.id!==o.id); save(); closeModal(); renderOffers(); renderTabs(); }));
+}
+function renderOffers(){
+  const l = $("#ladder"); l.textContent = "";
+  S.offers.slice().sort((a,b)=>a.price-b.price).forEach(o => l.append(h("div",{class:"rung"},
+    h("div",{class:"price"}, o.price ? money(o.price) : "Free"),
+    h("div",null, h("b",null,o.name), h("div",{class:"note"}, o.tier + (o.platform ? " · " + o.platform : "")), o.desc ? h("p",{class:"note",style:"margin-top:4px"},o.desc) : null, o.url ? h("a",{href:o.url,target:"_blank",rel:"noopener",style:"font-size:13px"},"Open link ↗") : null),
+    h("div",{class:"row"}, h("span",{class:"status"+(o.status==="Live"?" live":"")},o.status), h("button",{class:"btn sm", on:{click:()=>editOffer(o.id)}},"Edit")))));
+}
+$("#add-offer").addEventListener("click", () => editOffer(null));
+
+// ---------- COURSE ----------
+function renderCourse(){
+  const c = S.course;
+  $("#c-title").value = c.title; $("#c-price").value = String(c.price); $("#c-promise").value = c.promise;
+  const total = c.modules.reduce((a,m)=>a+m.lessons.length,0), done = c.modules.reduce((a,m)=>a+m.lessons.filter(l=>l.done).length,0);
+  $("#c-progress").textContent = c.modules.length+" modules · "+total+" lessons · "+done+" recorded"+(total ? " ("+Math.round(done/total*100)+"%)" : "");
+  const box = $("#mods"); box.textContent = "";
+  c.modules.forEach((m, mi) => {
+    const add = h("input",{placeholder:"New lesson title, then Enter"});
+    add.addEventListener("keydown", e => { if (e.key==="Enter" && add.value.trim()){ m.lessons.push({id:uid(),title:add.value.trim(),done:false}); save(); renderCourse(); } });
+    const titleIn = h("input",{value:m.title,style:"font-weight:600"});
+    titleIn.addEventListener("change", () => { m.title = titleIn.value.trim() || "Module"; save(); });
+    box.append(h("div",{class:"mod"},
+      h("div",{class:"row"}, h("div",{style:"flex:1;min-width:180px"},titleIn),
+        mi>0 ? h("button",{class:"btn sm", "aria-label":"Move module up", on:{click:()=>{ c.modules.splice(mi-1,0,c.modules.splice(mi,1)[0]); save(); renderCourse(); }}},"↑") : null,
+        delBtn(() => { c.modules = c.modules.filter(x=>x.id!==m.id); save(); renderCourse(); }, "Delete module")),
+      m.lessons.map(l => { const cb = h("input",{type:"checkbox",checked:l.done}); cb.addEventListener("change",()=>{ l.done = cb.checked; save(); renderCourse(); });
+        return h("div",{class:"lesson"}, cb, h("span",{class:l.done?"done":""},l.title), h("button",{class:"btn sm","aria-label":"Remove lesson", on:{click:()=>{ m.lessons = m.lessons.filter(x=>x.id!==l.id); save(); renderCourse(); }}},"✕")); }),
+      h("div",{style:"margin-top:8px"},add)));
+  });
+}
+["c-title","c-price","c-promise"].forEach(id => $("#"+id).addEventListener("change", () => {
+  S.course.title = $("#c-title").value; S.course.price = Math.max(0, num($("#c-price").value,0)); S.course.promise = $("#c-promise").value; save(); renderCourse();
+}));
+$("#add-mod").addEventListener("click", () => { S.course.modules.push({id:uid(),title:"New module",lessons:[]}); save(); renderCourse(); });
+
+// ---------- MONEY ----------
+const CALC_FIELDS = [["views","Monthly views (all platforms)"],["commentPct","% of viewers who comment a keyword"],["emailPct","% of DMs who give an email"],["buyPct","% of new subscribers who buy"],["price","Average price ($)"],["tools","Monthly tool costs ($)"]];
+function renderCalc(){
+  const f = $("#calc-form");
+  if (!f.childElementCount) CALC_FIELDS.forEach(([k,l]) => { const i = h("input",{type:"number",min:"0",step:"any",id:"k-"+k}); i.addEventListener("input", () => { S.calc = normCalc(Object.assign({}, S.calc, {[k]: i.value})); save(); calcOut(); }); f.append(h("div",null,h("label",null,l),i)); });
+  CALC_FIELDS.forEach(([k]) => { const i = $("#k-"+k); if (document.activeElement !== i) i.value = String(S.calc[k]); });
+  calcOut();
+}
+function calcOut(){
+  const c = S.calc;
+  const dms = c.views * c.commentPct/100, subs = dms * c.emailPct/100, buyers = subs * c.buyPct/100, rev = buyers * c.price, net = rev - c.tools;
+  const o = $("#calc-out"); o.textContent = "";
+  o.append(
+    h("div",{class:"k"},"Net after tools"), h("div",{class:"out", style: net<0 ? "color:var(--bad)" : null}, money(net)),
+    h("table",{style:"margin-top:12px"}, h("tbody",null,
+      [["DM conversations", Math.round(dms).toLocaleString()],["New email subscribers", Math.round(subs).toLocaleString()],["Buyers", (Math.round(buyers*10)/10).toLocaleString()],["Gross sales", money(rev)],["Tool costs", "−"+money(c.tools)]]
+        .map(([a,b]) => h("tr",null,h("td",null,a),h("td",{style:"text-align:right"},b))))),
+    h("p",{class:"note",style:"margin-top:10px"},"Excludes platform payouts (ads, Creator Rewards, brand deals) and store/payment fees. The list keeps growing every month; buyers come from the whole list, not just this month's sign-ups."));
+}
+function editLed(id){
+  const isNew = !id; const l = isNew ? normLed({}) : S.ledger.find(x=>x.id===id); if (!l) return;
+  openModal(isNew ? "New ledger entry" : "Edit entry", [
+    {key:"date",label:"Date",type:"date",value:l.date},
+    {key:"kind",label:"Type",type:"select",options:["income","expense"],value:l.kind},
+    {key:"source",label:"Source",value:l.source,ph:"Gumroad sale, ManyChat Pro, YouTube AdSense…"},
+    {key:"amount",label:"Amount ($)",type:"number",value:l.amount,step:"0.01"},
+    {key:"note",label:"Note",value:l.note}
+  ], vals => {
+    const next = normLed(Object.assign({}, l, vals, {id:l.id}));
+    if (isNew) S.ledger.push(next); else S.ledger = S.ledger.map(x => x.id===l.id ? next : x);
+    save(); renderLedger();
+  }, isNew ? null : delBtn(() => { S.ledger = S.ledger.filter(x=>x.id!==l.id); save(); closeModal(); renderLedger(); }));
+}
+function renderLedger(){
+  const tb = $("#led-body"); tb.textContent = "";
+  const rows = S.ledger.slice().sort((a,b)=> a.date < b.date ? 1 : -1);
+  if (!rows.length) tb.append(h("tr",null,h("td",{colspan:"6",class:"note"},"Nothing logged yet.")));
+  rows.forEach(l => tb.append(h("tr",null, h("td",null,l.date), h("td",null,l.kind), h("td",null,l.source||"—"),
+    h("td",{style:"color:"+(l.kind==="income"?"var(--good)":"var(--bad)")}, (l.kind==="income"?"+":"−")+money(l.amount)), h("td",null,l.note), h("td",null,h("button",{class:"btn sm", on:{click:()=>editLed(l.id)}},"Edit")))));
+  const inc = S.ledger.filter(l=>l.kind==="income").reduce((a,l)=>a+l.amount,0), exp = S.ledger.filter(l=>l.kind==="expense").reduce((a,l)=>a+l.amount,0);
+  const t = $("#led-total"); t.textContent = "";
+  t.append(h("span",null,"Income "+money(inc)+" · Expenses "+money(exp)+" · "), h("b",null,"Net "+money(inc-exp)));
+}
+$("#add-led").addEventListener("click", () => editLed(null));
+
+// ---------- SETTINGS ----------
+$("#exp").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(Object.assign({exportedAt:new Date().toISOString(), app:"aiivory-hq"}, S), null, 2)], {type:"application/json"});
+  const a = h("a",{href:URL.createObjectURL(blob), download:"aiivory-hq-backup-"+today()+".json"}); document.body.append(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $("#bk-note").textContent = "Exported "+S.cards.length+" posts, "+S.keywords.length+" keywords, "+S.offers.length+" offers, "+S.ledger.length+" ledger entries.";
+});
+let restoreArmed = null;
+$("#imp-file").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let parsed; try { parsed = JSON.parse(String(r.result)); } catch(err){ $("#bk-note").textContent = "That file isn't valid JSON. Nothing changed."; return; }
+    if (!parsed || typeof parsed !== "object" || !("cards" in parsed || "offers" in parsed || "keywords" in parsed)) { $("#bk-note").textContent = "That doesn't look like an HQ backup. Nothing changed."; return; }
+    restoreArmed = normState(parsed);
+    const note = $("#bk-note"); note.textContent = "Backup has "+restoreArmed.cards.length+" posts, "+restoreArmed.keywords.length+" keywords, "+restoreArmed.offers.length+" offers. Restoring replaces what's here. ";
+    note.append(h("button",{class:"btn sm pri", on:{click:()=>{ S = restoreArmed; restoreArmed = null; save(); note.textContent = "Restored."; render(); renderTabs(); }}},"Replace with backup"));
+  };
+  r.readAsText(f); e.target.value = "";
+});
+$("#imp-go").addEventListener("click", () => {
+  const note = $("#imp-note"); let p;
+  const raw = $("#imp-text").value.trim().replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,"");
+  try { p = JSON.parse(raw); } catch(e){ note.textContent = "Couldn't read that as JSON: copy just the JSON block."; return; }
+  let added = [];
+  const cards = (Array.isArray(p) ? p : arr(p && p.cards)).filter(c => c && typeof c === "object" && !Array.isArray(c));
+  if (cards.length){ const n = cards.map(normCard); S.cards = n.concat(S.cards); n.forEach(c=>ensureKeyword(c.keyword)); added.push(n.length+" posts"); }
+  if (p && Array.isArray(p.keywords)){ let k = 0; p.keywords.map(normKw).forEach(x => { if (!S.keywords.some(y=>y.keyword===x.keyword)) { S.keywords.push(x); k++; } }); added.push(k+" keywords"); }
+  if (p && Array.isArray(p.offers)){ const o = p.offers.map(normOffer); S.offers = S.offers.concat(o); added.push(o.length+" offers"); }
+  if (p && p.course && typeof p.course === "object"){ const nc = normCourse(p.course); S.course.modules = S.course.modules.concat(nc.modules); if (!S.course.title && nc.title) S.course.title = nc.title; if (!S.course.promise && nc.promise) S.course.promise = nc.promise; added.push(nc.modules.length+" modules"); }
+  if (!added.length){ note.textContent = "Found nothing to import in that JSON."; return; }
+  save(); render(); renderTabs(); $("#imp-text").value = ""; note.textContent = "Added "+added.join(", ")+".";
+});
+$("#s-save").addEventListener("click", () => { S.settings.store = $("#s-store").value.trim(); S.settings.kit = $("#s-kit").value.trim(); save(); toast("Saved"); });
+$("#reset").addEventListener("click", () => {
+  const row = $("#reset-row"); row.textContent = "";
+  row.append(h("span",{class:"note"},"This erases all HQ data in this browser. Export first if you want it. "),
+    h("button",{class:"btn danger", on:{click:()=>{ S = seed(); save(); render(); renderTabs(); toast("HQ reset"); row.textContent=""; row.append($resetBtn); }}},"Yes, erase"),
+    h("button",{class:"btn", on:{click:()=>{ row.textContent=""; row.append($resetBtn); }}},"Cancel"));
+});
+const $resetBtn = $("#reset");
+
+// ---------- render ----------
+function render(){
+  if (current==="dash") renderDash();
+  if (current==="content"){ renderContentFilters(); renderBoard(); }
+  if (current==="funnel") renderFunnel();
+  if (current==="offers") renderOffers();
+  if (current==="course") renderCourse();
+  if (current==="money"){ renderCalc(); renderLedger(); }
+  if (current==="set"){ $("#s-store").value = S.settings.store; $("#s-kit").value = S.settings.kit; }
+}
+const start = (location.hash||"").slice(1);
+save();
+go(TABS.some(t=>t[0]===start) ? start : "dash");
+window.addEventListener("hashchange", () => { const t = (location.hash||"").slice(1); if (t !== current && TABS.some(x=>x[0]===t)) go(t); });
+if (!canStore) toast("This browser is blocking storage: export a backup before closing.");
+})();
+</script>
+</body>
+</html>

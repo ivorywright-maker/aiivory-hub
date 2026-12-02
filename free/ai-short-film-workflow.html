@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Short Film Workflow — A.I. Ivory</title>
+<meta name="description" content="The checklist I use to go from a one-line idea to a finished 60-second AI short film: story, consistent characters, motion, sound, edit and publishing. Free from A.I. Ivory.">
+<meta property="og:title" content="AI Short Film Workflow (free checklist)">
+<meta property="og:description" content="From one-line idea to a finished 60-second AI short, step by step.">
+<meta name="theme-color" content="#0b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>A.I. Ivory</b><a href="../">← More free resources</a></div>
+
+  <header class="hero">
+    <span class="kw">FILM</span>
+    <h1>AI Short Film Workflow</h1>
+    <p class="intro">The checklist I use to go from a one-line idea to a finished 60-second AI short: the same process behind my anime shorts <i>PROMISE</i> and <i>One Wish</i>. Seven phases. Do them in order and you'll waste far fewer generations.</p>
+    <p class="meta">By Ivory Wright, Virtual Production Producer · Works with any image/video generator</p>
+    <div class="toolbar"><button class="btn primary" type="button" data-print>Save as PDF</button><a class="btn" href="#budget">Credit-saving rules</a></div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span>Story first (before any image)</h2>
+    <p>Most AI shorts fail on story, not visuals. Lock this on paper before you spend a single credit.</p>
+    <ul class="check">
+      <li><input type="checkbox" id="a1"><label for="a1"><b>One character, one want, one obstacle.</b> Write it as one sentence: "[Character] wants [thing] but [obstacle]."</label></li>
+      <li><input type="checkbox" id="a2"><label for="a2"><b>Use the 60-second shape:</b> hook (0–3s) → setup (3–15s) → turn (15–40s) → payoff (40–55s) → button/end card (55–60s).</label></li>
+      <li><input type="checkbox" id="a3"><label for="a3"><b>Write 8–12 shots, not 30.</b> Each shot is 3–5 seconds. Fewer, better shots read as cinema; many shots read as a slideshow.</label></li>
+      <li><input type="checkbox" id="a4"><label for="a4"><b>Every shot has a job:</b> show who, show where, show the change. Cut any shot that doesn't move the story.</label></li>
+    </ul>
+    <div class="prompt"><div class="lbl">Claude prompt · beat sheet → shot list <button class="copy" type="button">Copy</button></div><pre>Here's my short film idea: [one sentence]. Turn it into a 60-second story using this shape: hook 0–3s, setup, turn, payoff, end card. Then write a shot list of 8–12 shots as a table: shot #, seconds, shot size (wide/medium/close), camera move (one only, or static), what we see, and any line of dialogue or text. Keep one main character and no more than two locations.</pre></div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Lock the look and the character</h2>
+    <p>Consistency is what separates a film from a pile of cool images. Build these once and reuse them in every shot.</p>
+    <ul class="check">
+      <li><input type="checkbox" id="b1"><label for="b1"><b>Style line.</b> One sentence you paste into every prompt, e.g. "1990s cel-shaded anime, soft film grain, warm sunset palette, 2.39:1 framing." Never change it mid-film.</label></li>
+      <li><input type="checkbox" id="b2"><label for="b2"><b>Character sheet.</b> Generate front, three-quarter, profile and full-body views on a plain background. Pick the best and keep it as your reference image.</label></li>
+      <li><input type="checkbox" id="b3"><label for="b3"><b>Character description.</b> A short, fixed text bible: age, hair, face shape, outfit with colours, one signature detail. Paste it word-for-word every time.</label></li>
+      <li><input type="checkbox" id="b4"><label for="b4"><b>Use reference-image generation</b> (image-to-image / character reference) instead of text alone. Text-only prompts drift; a reference image holds the face.</label></li>
+      <li><input type="checkbox" id="b5"><label for="b5"><b>Location plates.</b> Generate each location once, wide and empty. Reuse it so the world doesn't change between shots.</label></li>
+    </ul>
+    <div class="box tip"><b>Avoid-lists aren't magic.</b> Typing "no extra fingers" into a prompt is a soft hint, not a guarantee, unless your tool has a real negative-prompt setting. Fix problems by regenerating or editing the frame.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Key frames (stills)</h2>
+    <ul class="check">
+      <li><input type="checkbox" id="c1"><label for="c1">Generate <b>one still per shot</b> from the shot list: reference image + character bible + style line + the shot's action.</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Make 2–4 variations, <b>pick one</b>, move on. Perfectionism here is where budgets die.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><b>Check drift</b> against the character sheet: face, hair, outfit colours, signature detail. Regenerate any frame that fails.</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Lay all stills out in order (a storyboard). If the story reads from stills alone, you're ready for motion.</label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Motion</h2>
+    <ul class="check">
+      <li><input type="checkbox" id="d1"><label for="d1"><b>Image-to-video from approved stills only.</b> Starting from your locked frame keeps the character consistent in motion.</label></li>
+      <li><input type="checkbox" id="d2"><label for="d2"><b>One camera move per shot:</b> slow push-in, pan, orbit or static. Describe the action plainly: "she turns toward the window, hair moving in the wind."</label></li>
+      <li><input type="checkbox" id="d3"><label for="d3"><b>Keep clips short</b> (3–5 seconds). Long clips drift and cost more.</label></li>
+      <li><input type="checkbox" id="d4"><label for="d4">Generate a <b>backup take</b> only for the 2–3 shots that matter most (hook and payoff).</label></li>
+    </ul>
+  </section>
+
+  <section id="budget">
+    <h2><span class="n">05</span>Credit-saving rules</h2>
+    <table>
+      <tr><th>Rule</th><th>Why</th></tr>
+      <tr><td>Stills before video, always</td><td>Video generations usually cost many times more than images. Fix problems while they're cheap.</td></tr>
+      <tr><td>Test on the cheapest model</td><td>Find the composition on a fast/cheap image model, then re-render the winner on the best one.</td></tr>
+      <tr><td>Shortest clip that works</td><td>Video cost generally rises with duration. A 4-second shot cut tight beats an 8-second one.</td></tr>
+      <tr><td>Track what you spend</td><td>Write down credits per shot. After one film you'll know your real cost per minute.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Sound & edit</h2>
+    <ul class="check">
+      <li><input type="checkbox" id="e1"><label for="e1"><b>Music first.</b> Pick or generate the track (I use Suno), then cut picture to the beat. Sound sells AI footage more than anything else.</label></li>
+      <li><input type="checkbox" id="e2"><label for="e2"><b>Add sound effects:</b> footsteps, wind, room tone. Silence makes AI video feel fake.</label></li>
+      <li><input type="checkbox" id="e3"><label for="e3"><b>Voice:</b> record your own or use a voice tool you have the rights to. Keep lines short.</label></li>
+      <li><input type="checkbox" id="e4"><label for="e4"><b>Cut on action</b> and trim the first and last few frames of every clip, where generators wobble most.</label></li>
+      <li><input type="checkbox" id="e5"><label for="e5"><b>Captions on.</b> Most people watch muted. Export 9:16 for Shorts/Reels/TikTok and 16:9 for YouTube.</label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Publish</h2>
+    <ul class="check">
+      <li><input type="checkbox" id="f1"><label for="f1"><b>Strongest frame first.</b> The first second decides whether people stay.</label></li>
+      <li><input type="checkbox" id="f2"><label for="f2"><b>Label realistic AI.</b> If the footage could pass as real, use the platform's AI label (YouTube's altered/synthetic setting, TikTok's AI-generated label, Meta's AI info).</label></li>
+      <li><input type="checkbox" id="f3"><label for="f3"><b>Make it a series.</b> Post the film, then a "how I made it" breakdown. The breakdown often teaches more and brings new followers to the film.</label></li>
+      <li><input type="checkbox" id="f4"><label for="f4"><b>Make it yours.</b> Platforms are pulling monetization from mass-produced, templated AI content. Your story, your voice and your process are what make it monetizable.</label></li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>Want me to walk you through it?</h2>
+    <p class="muted"><b>Your First AI Short Film</b> is a weekend mini-course: one finished film, step by step, with my prompts and project files. Email subscribers hear about it first.</p>
+    <p><a class="btn primary" href="../#signup">Get updates</a></p>
+  </div>
+
+  <footer>© <span id="yr"></span> A.I. Ivory · Ivory Wright. Tool names are mentioned for reference only; check each tool's current pricing and terms before you buy.</footer>
+</div>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Starter Kit for Creators — A.I. Ivory</title>
+<meta name="description" content="Set up a Claude Project that remembers your brand, plus 10 copy-paste prompts for scripts, captions and planning. Free from A.I. Ivory.">
+<meta property="og:title" content="Claude Starter Kit for Creators">
+<meta property="og:description" content="Stop re-explaining yourself to Claude. Free setup guide + 10 creator prompts.">
+<meta name="theme-color" content="#0b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>A.I. Ivory</b><a href="../">← More free resources</a></div>
+
+  <header class="hero">
+    <span class="kw">CLAUDE</span>
+    <h1>Claude Starter Kit for Creators</h1>
+    <p class="intro">Stop re-explaining yourself to Claude every chat. In 10 minutes you'll have a Claude Project that already knows your brand, your voice and your audience, plus 10 prompts I actually use to plan, script and caption content.</p>
+    <p class="meta">By Ivory Wright, Virtual Production Producer · Works on free and paid Claude plans</p>
+    <div class="toolbar"><button class="btn primary" type="button" data-print>Save as PDF</button><a class="btn" href="#prompts">Jump to the 10 prompts</a></div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span>Why a Project changes everything</h2>
+    <p>A normal Claude chat starts from zero. You explain who you are, what you make and how you sound, and then you do it again tomorrow. A <b>Project</b> is a workspace that keeps two things for every chat inside it:</p>
+    <ul>
+      <li><b>Project instructions:</b> how Claude should behave and write, applied to every chat in the project.</li>
+      <li><b>Project knowledge:</b> files you upload (brand notes, best scripts, audience info) that Claude uses as context every time.</li>
+    </ul>
+    <p>Projects work on free Claude accounts too (free accounts can have up to five), so you can start today.</p>
+    <div class="box tip"><b>One gotcha:</b> Claude doesn't read a project's name or description. Anything you want it to know goes in the instructions or the knowledge files.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Set it up in 10 minutes</h2>
+    <ol class="check" id="setup">
+      <li><input type="checkbox" id="s1"><label for="s1">Go to <b>claude.ai/projects</b> and click <b>+ New Project</b>. Name it <i>Content Studio</i>.</label></li>
+      <li><input type="checkbox" id="s2"><label for="s2">Click <b>Set project instructions</b> and paste the template from section 03. Fill in the brackets.</label></li>
+      <li><input type="checkbox" id="s3"><label for="s3">Make a <b>Brand one-pager</b> (section 04) and upload it to project knowledge with the <b>+</b> button.</label></li>
+      <li><input type="checkbox" id="s4"><label for="s4">Upload <b>3 of your best posts</b> (scripts or captions that performed) as a text file. Claude copies voice from examples far better than from descriptions.</label></li>
+      <li><input type="checkbox" id="s5"><label for="s5">Start a chat inside the project and run Prompt 1. If anything sounds off, fix the instructions, not just the chat.</label></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Project instructions template</h2>
+    <p class="muted">Copy this into "Set project instructions" and replace everything in [brackets].</p>
+    <div class="prompt"><div class="lbl">Project instructions <button class="copy" type="button">Copy</button></div><pre>You are my content partner for [BRAND NAME], a [platforms] channel about [topic].
+
+WHO I AM: [one or two lines: your role and why people should listen to you]
+AUDIENCE: [who watches: their skill level and what they want]
+VOICE: [3 adjectives, e.g. direct, warm, practical]. Short sentences. Plain words. No hype, no "In today's video".
+ALWAYS: show the result first; give one clear takeaway per video; end with a call to action to comment the keyword [KEYWORD].
+NEVER: invent statistics, prices or features. If something needs checking, mark it [verify].
+FORMATS: Short = under 60 or 60–90 seconds, vertical. Long = 8–20 minutes with chapters.
+
+Before writing anything longer than a caption, ask me up to 3 questions if the brief is unclear.
+Use the files in project knowledge as the source of truth for my brand, my offers and examples of my voice.</pre></div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Your brand one-pager</h2>
+    <p>Create a simple text or doc file with these headings and upload it to project knowledge. Ten honest lines beat two pages of fluff.</p>
+    <table>
+      <tr><th>Heading</th><th>What to write</th></tr>
+      <tr><td>What I make</td><td>Your content pillars, 3–5 of them</td></tr>
+      <tr><td>Why me</td><td>Your real experience and proof (jobs, projects, results)</td></tr>
+      <tr><td>Audience</td><td>Who they are, what they're stuck on, what they want next</td></tr>
+      <tr><td>Voice</td><td>Words you use, words you'd never use, two sample sentences</td></tr>
+      <tr><td>Keywords & freebies</td><td>Each comment keyword and the resource it sends</td></tr>
+      <tr><td>Offers</td><td>Anything you sell, with price and link</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Four projects to make first</h2>
+    <ul>
+      <li><b>Content Studio:</b> ideas, scripts, hooks. (The one you just made.)</li>
+      <li><b>Captions & Replies:</b> captions per platform and replies to comments and DMs in your voice.</li>
+      <li><b>Research:</b> tool comparisons and fact checks before you film. Ask Claude to cite sources.</li>
+      <li><b>Offers:</b> lead magnets, emails, course outlines. Upload your audience's real questions here.</li>
+    </ul>
+    <p class="muted">That's four, which leaves one free slot on a free account.</p>
+  </section>
+
+  <section id="prompts">
+    <h2><span class="n">06</span>10 prompts I actually use</h2>
+    <p class="muted">Run these inside your Content Studio project so Claude already knows your brand.</p>
+
+    <div class="prompt"><div class="lbl">1 · Week planner <button class="copy" type="button">Copy</button></div><pre>Plan my next 7 days of content: 5 short videos and 1 long video. Spread them across my pillars, include at least one free-resource post, and give each one a working title, a hook under 12 words, the pillar, the format and the comment keyword. Put it in a table.</pre></div>
+
+    <div class="prompt"><div class="lbl">2 · Hook machine <button class="copy" type="button">Copy</button></div><pre>Here's my video idea: [idea]. Write 10 hooks under 12 words. Use these patterns: result first, "stop doing X", before/after, a direct question, number + outcome. Mark your top 3 and say why in one line each.</pre></div>
+
+    <div class="prompt"><div class="lbl">3 · 60-second script <button class="copy" type="button">Copy</button></div><pre>Write a 60–75 second vertical video script for: [idea]. Use 3 columns: time, what's on screen, what I say. Structure: hook (0–3s), the problem, the fix in 3 beats max, the result, call to action to comment [KEYWORD]. Keep on-screen text to 6 words per card.</pre></div>
+
+    <div class="prompt"><div class="lbl">4 · One video → five posts <button class="copy" type="button">Copy</button></div><pre>Here's the script/transcript of my video: [paste]. Turn it into: a carousel (7 slides, one idea each), a text post, 3 different short-video angles with new hooks, and an email to my list. Keep my voice.</pre></div>
+
+    <div class="prompt"><div class="lbl">5 · Captions for every platform <button class="copy" type="button">Copy</button></div><pre>Write captions for this video: [summary]. Give me: Instagram (hook first line, 3–5 hashtags), TikTok (short, searchable words, 3–5 hashtags), YouTube Shorts title under 60 characters and a 2-line description. Include the comment keyword [KEYWORD].</pre></div>
+
+    <div class="prompt"><div class="lbl">6 · Long video outline <button class="copy" type="button">Copy</button></div><pre>Outline a 12-minute YouTube tutorial on [topic] for [audience]. Include a cold open that shows the result, a one-line promise, chapters with timestamps, where to show my screen, one mid-video mention of my free resource, and 5 title options plus 3 thumbnail text ideas (max 4 words).</pre></div>
+
+    <div class="prompt"><div class="lbl">7 · Comment & DM replies <button class="copy" type="button">Copy</button></div><pre>Here are comments from my latest video: [paste]. Draft a short reply to each in my voice. Flag any that are really a question I should answer in its own video.</pre></div>
+
+    <div class="prompt"><div class="lbl">8 · What should I make next? <button class="copy" type="button">Copy</button></div><pre>Here are my last 10 videos with views, saves and comments: [paste]. What patterns do you see in the winners vs. the rest? Suggest 5 next videos that double down on what worked, and say what evidence each idea is based on.</pre></div>
+
+    <div class="prompt"><div class="lbl">9 · Fact check before filming <button class="copy" type="button">Copy</button></div><pre>I'm about to film a video claiming: [claims]. Search for current information and tell me which claims are correct, which are outdated or wrong, and what I should say instead. Cite your sources.</pre></div>
+
+    <div class="prompt"><div class="lbl">10 · Make Claude interview you <button class="copy" type="button">Copy</button></div><pre>I want to make a video about [topic] but I'm not sure what my angle is. Interview me: ask one question at a time, up to 7 questions, about my experience with this. Then give me 3 angles only I could make, based on my answers.</pre></div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Three habits that make it better every week</h2>
+    <ul>
+      <li><b>Fix it once.</b> If you correct Claude on the same thing twice, add that rule to the project instructions.</li>
+      <li><b>One task per chat.</b> Start a fresh chat inside the project for each video. The project carries the context, so the chat stays focused.</li>
+      <li><b>Feed it winners.</b> When a post does well, add the script to project knowledge. Your examples get better as your channel does.</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>Want the full pack?</h2>
+    <p class="muted">The Claude for Creators pack adds 50 tested prompts and 3 ready-made Project templates (Content Studio, Captions & Replies, Offers). Email subscribers hear about it first.</p>
+    <p><a class="btn primary" id="cta-link" href="../#signup">Get updates</a></p>
+  </div>
+
+  <footer>© <span id="yr"></span> A.I. Ivory · Ivory Wright. Claude is a product of Anthropic; this guide is independent and not affiliated with Anthropic. Feature details checked December 2026; Claude changes often, so see support.claude.com for the latest.</footer>
+</div>
+<script src="guide.js"></script>
+</body>
+</html>
