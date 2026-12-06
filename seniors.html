@@ -71,9 +71,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.mascot{width:150px;order:-1}.free .mascot-sm{display:none}.helper-says{flex-direction:column;align-items:flex-start}.bubble::before,.bubble::after{display:none}}
 @media (max-width:820px){.navl a.hide{display:none}.mods,.how,.price{grid-template-columns:1fr}.free{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="assets/easy.css">
+<style>
+.hero .mascot-img{width:240px;height:auto;justify-self:end}
+.helper-says img{width:110px;height:auto;flex:none}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+.tool{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:#fff;border:3px solid #0b1426;border-radius:20px;padding:18px;text-decoration:none;color:#16181d;min-height:150px}
+.tool img{width:96px;height:auto}
+.tool h3{font-size:23px;margin:0 0 4px}
+.tool p{font-size:18px;color:#3a3f4a}
+.tool .go{display:inline-block;margin-top:8px;font-weight:700;color:#0b3d91}
+.tool.gold{border-color:#ffb547;background:#fff4dc}
+.qrbox{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#fff;border:2px solid #e4ddd0;border-radius:18px;padding:18px;margin-top:20px}
+.qrbox img{width:150px;height:150px}
+.sharebtn{display:inline-flex;align-items:center;gap:10px;background:#ffb547;color:#1a1205;border:0;border-radius:30px;padding:10px 18px;font:700 17px "Instrument Sans",sans-serif;cursor:pointer}
+@media (max-width:820px){.tools{grid-template-columns:1fr}.hero .mascot-img{width:150px;order:-1;justify-self:start}.qrbox{grid-template-columns:1fr}.qrbox img{margin:0 auto}}
+</style>
 </head>
-<body>
-<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span>Hub</span></a><div class="navl"><a href="#learn" class="hide">What you'll learn</a><a href="free/scam-shield.html">Free Scam Shield</a><a href="#groups" class="hide">For groups</a></div></nav></header>
+<body data-easy-home="seniors.html" data-easy-tools="#free" data-easy-title="AI Made Easy for Seniors" data-easy-qr="assets/qr-seniors.svg">
+<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span>Hub</span></a><div class="navl"><a href="#learn" class="hide">What you'll learn</a><a href="#free" class="hide">Free tools</a><a href="#groups" class="hide">For groups</a><button class="sharebtn" type="button" data-easy-share>Share</button></div></nav></header>
 
 <div class="hero"><div class="wrap"><div>
   <div class="kick">A gentle course for older adults and their families</div>
@@ -81,26 +97,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="tag">Save money. Stay safe. Ask anything.</div>
   <p>Learn to use a free AI app on your own phone, one small step at a time. Spot scams, find help and savings you may qualify for, get ready for doctor visits, and fix small problems, all in plain words.</p>
   <div class="cta"><a class="btn gold" href="free/scam-shield.html">Get the free Scam Shield card</a><a class="btn line" href="#learn">See what you'll learn</a></div>
-</div><svg class="mascot" viewBox="0 0 220 220" role="img" aria-label="Your friendly AI helper, waving hello" xmlns="http://www.w3.org/2000/svg"><circle cx="108" cy="112" r="106" fill="#fff4dc"/><ellipse cx="100" cy="206" rx="52" ry="8" fill="#000" opacity=".18"/>
-<line x1="100" y1="50" x2="100" y2="28" stroke="#0b1426" stroke-width="5" stroke-linecap="round"/>
-<circle cx="100" cy="22" r="9" fill="#fff4dc" stroke="#0b1426" stroke-width="5"/>
-<rect x="66" y="176" width="26" height="22" rx="10" fill="#0b1426"/><rect x="108" y="176" width="26" height="22" rx="10" fill="#0b1426"/>
-<path d="M44 120 q-22 18 -14 44" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M44 120 q-22 18 -14 44" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<path d="M156 110 q26 -14 26 -50" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M156 110 q26 -14 26 -50" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<circle cx="182" cy="54" r="11" fill="#ffb547" stroke="#0b1426" stroke-width="4"/>
-<rect x="38" y="48" width="124" height="134" rx="50" fill="#ffb547" stroke="#0b1426" stroke-width="5"/>
-<rect x="56" y="70" width="88" height="66" rx="28" fill="#fff8ea" stroke="#0b1426" stroke-width="4"/>
-<ellipse cx="82" cy="100" rx="8" ry="10" fill="#0b1426"/><ellipse cx="118" cy="100" rx="8" ry="10" fill="#0b1426"/>
-<circle cx="85" cy="96" r="3" fill="#fff"/><circle cx="121" cy="96" r="3" fill="#fff"/>
-<path d="M74 84 q8 -6 16 -2 M110 82 q8 -4 16 2" fill="none" stroke="#0b1426" stroke-width="3" stroke-linecap="round"/>
-<circle cx="68" cy="118" r="6" fill="#ff8f70" opacity=".55"/><circle cx="132" cy="118" r="6" fill="#ff8f70" opacity=".55"/>
-<path d="M86 118 q14 14 28 0" fill="none" stroke="#0b1426" stroke-width="4" stroke-linecap="round"/>
-<circle cx="100" cy="158" r="8" fill="#fff8ea" stroke="#0b1426" stroke-width="3"/>
-<path d="M170 30 l-6 -10 M186 26 l2 -12 M198 38 l10 -6" stroke="#ffd18a" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+</div><img class="mascot-img" src="assets/mascot/main.webp" width="837" height="1000" alt="A.I. Ivory, a friendly ivory-white robot with a black visor and glowing smiling eyes, waving hello"></div></div>
 
-<section id="learn"><div class="wrap">
+<section id="learn"><div class="wrap" data-read>
   <h2>What you'll learn</h2>
   <p class="lead">Eight short modules. Each lesson is 5 to 8 minutes, shown on a real phone screen, with a large-print card to keep.</p>
   <div class="mods">
@@ -113,27 +112,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="mod"><span class="n">7</span><h3>Fix it yourself</h3><p>Show AI a photo of the problem, follow simple steps, and know when to stop and call a pro.</p></div>
     <div class="mod"><span class="n">8</span><h3>Stay connected</h3><p>Write letters and toasts, save family stories, find recipes and hobbies, and video-call the grandkids.</p></div>
   </div>
-  <div class="free"><svg class="mascot-sm" viewBox="0 0 220 220" role="img" aria-label="Your helper holding a safety shield" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="206" rx="52" ry="8" fill="#000" opacity=".18"/>
-<line x1="100" y1="50" x2="100" y2="28" stroke="#0b1426" stroke-width="5" stroke-linecap="round"/>
-<circle cx="100" cy="22" r="9" fill="#fff4dc" stroke="#0b1426" stroke-width="5"/>
-<rect x="66" y="176" width="26" height="22" rx="10" fill="#0b1426"/><rect x="108" y="176" width="26" height="22" rx="10" fill="#0b1426"/>
-<path d="M46 118 q10 26 40 30" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M46 118 q10 26 40 30" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<path d="M154 118 q-10 26 -40 30" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M154 118 q-10 26 -40 30" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<rect x="38" y="48" width="124" height="134" rx="50" fill="#ffb547" stroke="#0b1426" stroke-width="5"/>
-<rect x="56" y="70" width="88" height="66" rx="28" fill="#fff8ea" stroke="#0b1426" stroke-width="4"/>
-<ellipse cx="82" cy="100" rx="8" ry="10" fill="#0b1426"/><ellipse cx="118" cy="100" rx="8" ry="10" fill="#0b1426"/>
-<circle cx="85" cy="96" r="3" fill="#fff"/><circle cx="121" cy="96" r="3" fill="#fff"/>
-<path d="M74 84 q8 -6 16 -2 M110 82 q8 -4 16 2" fill="none" stroke="#0b1426" stroke-width="3" stroke-linecap="round"/>
-<circle cx="68" cy="118" r="6" fill="#ff8f70" opacity=".55"/><circle cx="132" cy="118" r="6" fill="#ff8f70" opacity=".55"/>
-<path d="M86 118 q14 14 28 0" fill="none" stroke="#0b1426" stroke-width="4" stroke-linecap="round"/>
-<circle cx="100" cy="158" r="8" fill="#fff8ea" stroke="#0b1426" stroke-width="3"/>
-<path d="M100 132 l30 10 v20 c0 18 -12 28 -30 34 c-18 -6 -30 -16 -30 -34 v-20 z" fill="#fff" stroke="#0b1426" stroke-width="5"/>
-<path d="M86 162 l10 10 l18 -20" fill="none" stroke="#2e9e6a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Start free: the Scam Shield card</h3><p>The rules that stop most scams and who to call, on one large-print page. Print it and keep it by the phone.</p></div><a class="btn dark" href="free/scam-shield.html">Get the card</a></div>
 </div></section>
 
-<section><div class="wrap">
+<section id="free"><div class="wrap">
+  <h2>Free tools you can use today</h2>
+  <p class="lead">Print them, save them on your phone, or share them with someone who needs them. No sign-up.</p>
+  <div class="tools">
+    <a class="tool gold" href="free/scam-shield.html"><img src="assets/mascot/sport.webp" width="533" height="720" alt=""><div><h3>Scam Shield card</h3><p>The rules that stop most scams and who to call. One large-print page for by the phone.</p><span class="go">Open the card ›</span></div></a>
+    <a class="tool" href="free/va-letters.html"><img src="assets/mascot/pro.webp" width="552" height="720" alt=""><div><h3>VA letter templates</h3><p>Fill-in-the-blank statements and letters for veterans and the families helping them.</p><span class="go">Open the templates ›</span></div></a>
+  </div>
+</div></section>
+
+<section><div class="wrap" data-read>
   <h2>How it's taught</h2>
   <p class="lead">Patient, simple, and built for real life. No jargon, no rushing, no question too small.</p>
   <div class="how">
@@ -141,24 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div><b>Big and clear</b><span>Large print, captions on every video, and a zoomed-in phone screen.</span></div>
     <div><b>Safe by design</b><span>You'll never be asked for personal numbers. AI is a helper; real people make the final call.</span></div>
   </div>
-  <div class="helper-says"><svg class="mascot-sm" viewBox="0 0 220 220" role="img" aria-label="Your helper, ready to answer a question" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="206" rx="52" ry="8" fill="#000" opacity=".18"/>
-<line x1="100" y1="50" x2="100" y2="28" stroke="#0b1426" stroke-width="5" stroke-linecap="round"/>
-<circle cx="100" cy="22" r="9" fill="#fff4dc" stroke="#0b1426" stroke-width="5"/>
-<rect x="66" y="176" width="26" height="22" rx="10" fill="#0b1426"/><rect x="108" y="176" width="26" height="22" rx="10" fill="#0b1426"/>
-<path d="M44 120 q-20 16 -12 42" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M44 120 q-20 16 -12 42" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<path d="M156 120 q24 4 20 -30" fill="none" stroke="#0b1426" stroke-width="12" stroke-linecap="round"/>
-<path d="M156 120 q24 4 20 -30" fill="none" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
-<circle cx="176" cy="86" r="11" fill="#ffb547" stroke="#0b1426" stroke-width="4"/>
-<rect x="38" y="48" width="124" height="134" rx="50" fill="#ffb547" stroke="#0b1426" stroke-width="5"/>
-<rect x="56" y="70" width="88" height="66" rx="28" fill="#fff8ea" stroke="#0b1426" stroke-width="4"/>
-<ellipse cx="82" cy="100" rx="8" ry="10" fill="#0b1426"/><ellipse cx="118" cy="100" rx="8" ry="10" fill="#0b1426"/>
-<circle cx="85" cy="96" r="3" fill="#fff"/><circle cx="121" cy="96" r="3" fill="#fff"/>
-<path d="M74 84 q8 -6 16 -2 M110 82 q8 -4 16 2" fill="none" stroke="#0b1426" stroke-width="3" stroke-linecap="round"/>
-<circle cx="68" cy="118" r="6" fill="#ff8f70" opacity=".55"/><circle cx="132" cy="118" r="6" fill="#ff8f70" opacity=".55"/>
-<path d="M86 118 q14 14 28 0" fill="none" stroke="#0b1426" stroke-width="4" stroke-linecap="round"/>
-<circle cx="100" cy="158" r="8" fill="#fff8ea" stroke="#0b1426" stroke-width="3"/>
-</svg><div class="bubble">"Ask me anything, as many times as you like. No question is too small, and you can't break me."</div></div>
+  <div class="helper-says"><img src="assets/mascot/cozy.webp" width="560" height="720" alt="A.I. Ivory holding a warm mug"><div class="bubble">"Ask me anything, as many times as you like. No question is too small, and you can't break me."</div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -179,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap" data-read>
   <h2>Questions</h2>
   <details><summary>Do I need a computer?</summary><p>No. A smartphone or tablet is enough, and that's what the lessons show.</p></details>
   <details><summary>Which AI app do I use?</summary><p>The course uses free apps. We pick one together, and you'll learn to talk to it with your voice.</p></details>
@@ -189,7 +162,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="small">Educational only. Not medical, legal or financial advice. AI apps can make mistakes, so always confirm important answers with a trusted person or an official source.</p>
 </div></section>
 
+<section id="share"><div class="wrap">
+  <h2>Share this course</h2>
+  <p class="lead">Know someone who'd like a patient, simple start with AI? Send them this page, or let them scan the code with their phone camera.</p>
+  <div class="qrbox"><img src="assets/qr-seniors.svg" width="150" height="150" alt="QR code that opens this page"><div><b>Scan to open on a phone</b><p style="font-size:18px;margin-top:4px">Great for flyers at a senior center, library or church.</p><a href="assets/qr-seniors.png" download style="font-weight:700">Download the QR code</a><br><button class="sharebtn" type="button" data-easy-share style="margin-top:12px">Share this page</button></div></div>
+</div></section>
+
 <footer><div class="wrap"><span>© <span id="yr"></span> A.I. Ivory Hub · Ivory Wright</span><span><a href="./">Hub home</a> · <a href="free/scam-shield.html">Scam Shield card</a></span></div></footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script src="assets/easy.js"></script>
 </body>
 </html>

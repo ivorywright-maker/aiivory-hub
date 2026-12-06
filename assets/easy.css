@@ -1,0 +1,28 @@
+/* A.I. Ivory Hub — "easy mode" helpers for the senior section: bottom bar, text size, share sheet, read aloud. */
+.easy-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0b1426;border-top:3px solid #ffb547;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.easy-bar a,.easy-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;font:600 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;padding:6px 2px;border-radius:10px;cursor:pointer;min-height:56px;justify-content:center}
+.easy-bar svg{width:26px;height:26px;stroke:#ffb547;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.easy-bar a:active,.easy-bar button:active{background:#1b2b4d}
+body.has-easy-bar{padding-bottom:84px}
+@media (min-width:900px){.easy-bar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;border:3px solid #ffb547;border-radius:18px;width:520px;padding:6px}body.has-easy-bar{padding-bottom:110px}}
+
+.easy-sheet-bg{position:fixed;inset:0;background:rgba(5,10,20,.6);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.easy-sheet-bg.on{display:flex}
+.easy-sheet{background:#fff;color:#16181d;width:min(560px,100%);border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;font:19px/1.5 "Instrument Sans",system-ui,sans-serif}
+@media (min-width:600px){.easy-sheet-bg{align-items:center}.easy-sheet{border-radius:22px}}
+.easy-sheet h2{font:800 26px/1.15 "Archivo",sans-serif;margin:0 0 6px;color:#0b1426}
+.easy-sheet p{margin:0 0 14px;color:#3a3f4a}
+.easy-sheet .easy-btn{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:16px 18px;border-radius:14px;border:2px solid #0b1426;background:#fff;color:#0b1426;font:700 19px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.easy-sheet .easy-btn.primary{background:#0b1426;color:#fff}
+.easy-sheet .easy-btn svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.easy-qr{display:flex;gap:16px;align-items:center;background:#f7f4ee;border-radius:16px;padding:14px;margin-top:14px}
+.easy-qr img{width:120px;height:120px;background:#fff;border-radius:8px;flex:none}
+.easy-qr div{font-size:16px}
+.easy-close{float:right;background:#efe9dc;border:0;border-radius:50%;width:44px;height:44px;font:700 22px sans-serif;cursor:pointer;color:#0b1426}
+.easy-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0b1426;color:#fff;padding:14px 20px;border-radius:14px;font:600 18px "Instrument Sans",sans-serif;z-index:90;display:none;max-width:90vw;text-align:center;border:2px solid #ffb547}
+.easy-toast.on{display:block}
+
+.easy-read{display:inline-flex;align-items:center;gap:8px;margin:6px 0 12px;padding:10px 16px;border-radius:30px;border:2px solid #0b1426;background:#fff;color:#0b1426;font:700 17px "Instrument Sans",sans-serif;cursor:pointer}
+.easy-read svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.easy-read.on{background:#ffb547;border-color:#ffb547}
+@media print{.easy-bar,.easy-sheet-bg,.easy-toast,.easy-read{display:none!important}body.has-easy-bar{padding-bottom:0}}
