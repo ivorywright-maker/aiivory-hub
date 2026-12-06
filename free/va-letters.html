@@ -47,6 +47,7 @@ h2{font-size:clamp(26px,5.5vw,34px);margin-bottom:8px}
 .steps li{counter-increment:s;position:relative;padding:12px 0 12px 54px;border-bottom:1px dashed #e4ddd0}
 .steps li:last-child{border-bottom:0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;background:#0b1426;color:#ffb547;font:800 20px/40px "Archivo",sans-serif;text-align:center}
+a.tag{text-decoration:none}a.tag::after{content:" ›"}
 .tag{display:inline-block;background:#0b1426;color:#ffb547;font:700 15px "Instrument Sans",sans-serif;padding:4px 12px;border-radius:20px;margin:4px 0}
 .picker{display:grid;gap:12px;margin-top:16px}
 .pick{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #e4ddd0;border-radius:18px;padding:16px;text-decoration:none;color:#16181d;min-height:84px}
@@ -125,7 +126,7 @@ footer{padding:26px 0 30px;font-size:16px;color:#4a4f5a}
   <h2>Read this first</h2>
   <p class="lead">Three things that save people a lot of wasted effort.</p>
   <ol class="steps">
-    <li><b>Put your words on the right VA form.</b> A letter on plain paper can get separated from your file. The same words on the right form count as evidence.<br><span class="tag">VA Form 21-4138</span> for your own statement.<br><span class="tag">VA Form 21-10210</span> for someone writing about you (a "buddy statement").<br><a href="https://www.va.gov/find-forms/" target="_blank" rel="noopener">Get the forms free at VA.gov</a> or call 800-827-1000 to have one mailed.</li>
+    <li><b>Put your words on the right VA form.</b> A letter on plain paper can get separated from your file. The same words on the right form count as evidence.<br><a class="tag" href="https://www.va.gov/forms/21-4138/" target="_blank" rel="noopener">VA Form 21-4138</a> for your own statement.<br><a class="tag" href="https://www.va.gov/forms/21-10210/" target="_blank" rel="noopener">VA Form 21-10210</a> for someone writing about you (a "buddy statement").<br><a href="https://www.va.gov/find-forms/" target="_blank" rel="noopener">Get the forms free at VA.gov</a> or call 800-827-1000 to have one mailed.</li>
     <li><b>Running out of room?</b> Keep writing on plain paper and staple it behind the form. Put your <b>full name and your Social Security or VA file number on every extra page</b>. Loose pages get lost.</li>
     <li><b>Where it goes when it's done:</b> upload at VA.gov (faster, and you get a receipt), or mail to:<br>Department of Veterans Affairs, Claims Intake Center, PO Box 4444, Janesville, WI 53547-4444</li>
   </ol>
@@ -262,7 +263,8 @@ T.forEach(function(t, i){
   var readBox = el("div",{"data-read":""}); w.appendChild(readBox);
   readBox.appendChild(el("div",{class:"num"},"Template "+t.n+" of 5"));
   readBox.appendChild(el("h2",null,t.title));
-  readBox.appendChild(el("span",{class:"tag"},t.form));
+  var fm = /VA Form (\S+)/.exec(t.form);
+  readBox.appendChild(fm ? el("a",{class:"tag",href:"https://www.va.gov/forms/"+fm[1].toLowerCase()+"/",target:"_blank",rel:"noopener"},t.form) : el("span",{class:"tag"},t.form));
   readBox.appendChild(el("p",{class:"lead",style:"margin-top:8px"},t.what));
   if (t.why) readBox.appendChild(el("div",{class:"why"},t.why));
   if (t.note) readBox.appendChild(el("div",{class:"why"},t.note));
