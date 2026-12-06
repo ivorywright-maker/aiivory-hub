@@ -6,7 +6,8 @@
   var tools = b.getAttribute("data-easy-tools") || (home + "#free");
   var title = b.getAttribute("data-easy-title") || d.title;
   var qr = b.getAttribute("data-easy-qr") || "";
-  var url = (location.href.split("#")[0]);
+  var url = b.getAttribute("data-easy-share-url") || (location.href.split("#")[0]);
+  var homeLabel = b.getAttribute("data-easy-home-label") || "Course";
   var ICON = {
     home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/></svg>',
@@ -75,7 +76,7 @@
     if (href) x.href = href; else { x.type = "button"; x.addEventListener("click", onClick); }
     bar.appendChild(x); return x;
   }
-  item("home","Course", home);
+  item("home", homeLabel, home);
   item("gift","Free tools", tools);
   item("text","Text size", null, cycleSize).setAttribute("aria-label","Change text size");
   item("share","Share", null, openShare);
