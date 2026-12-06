@@ -56,18 +56,46 @@ h2{font-size:clamp(30px,4.2vw,50px);max-width:20ch}
 .small{font-size:13px;color:var(--muted);margin-top:10px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media (max-width:800px){.steps{grid-template-columns:1fr}.signup{grid-template-columns:1fr;padding:28px}.o{grid-template-columns:1fr}.navl a.hide{display:none}}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.mascot-hero{width:100%;max-width:380px;height:auto;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fits{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.fit{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;transition:transform .2s,border-color .2s}
+.fit:hover{transform:translateY(-4px);border-color:var(--accent)}
+.fit img{width:100%;height:220px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.fit h3{font-size:17px;margin-top:12px}
+.fit p{color:var(--muted);font-size:13.5px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.mascot-hero{animation:none}}
+@media (max-width:900px){.fits{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:800px){.steps{grid-template-columns:1fr}.signup{grid-template-columns:1fr;padding:28px}.o{grid-template-columns:1fr}.navl a.hide{display:none}.hero-grid{grid-template-columns:1fr}.mascot-hero{max-width:240px;grid-row:1}}
+@media (max-width:520px){.fits{grid-template-columns:repeat(2,1fr)}.fit img{height:170px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span style="color:var(--accent)">Hub</span></a><div class="navl"><a href="#free">Free</a><a href="shop.html">Shop</a><a href="#about" class="hide">About</a></div></nav></header>
+<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span style="color:var(--accent)">Hub</span></a><div class="navl"><a href="#meet" class="hide">Meet Ivory</a><a href="#free">Free</a><a href="shop.html">Shop</a><a href="#about" class="hide">About</a></div></nav></header>
 
-<div class="hero"><div class="glow"></div><div class="wrap">
+<div class="hero"><div class="glow"></div><div class="wrap hero-grid">
+  <div>
   <div class="eyebrow">● Free resources</div>
   <h1>Make real things with AI.</h1>
   <p>Claude workflows, AI short-film methods and prompt packs from a working virtual production producer. Grab them free, then go deeper when you're ready.</p>
   <div class="cta"><a class="btn primary" id="hero-signup" href="#signup">Get the free starter kit</a><a class="btn" href="#free">Browse free resources</a></div>
+  </div>
+  <img class="mascot-hero" src="assets/mascot/main.webp" width="837" height="1000" alt="A.I. Ivory, a friendly ivory-white robot with a black visor and glowing smiling eyes, waving hello">
 </div></div>
+
+<section id="meet"><div class="wrap">
+  <div class="kicker">Meet the mascot</div>
+  <h2>Say hi to A.I. Ivory.</h2>
+  <p class="lead">The face of the hub. Same little robot, different fit for whatever we're making today.</p>
+  <div class="fits">
+    <div class="fit"><img src="assets/mascot/campus.webp" width="588" height="720" loading="lazy" alt="A.I. Ivory in an orange varsity jacket and backpack, waving"><h3>Campus</h3><p>Class, then content.</p></div>
+    <div class="fit"><img src="assets/mascot/cozy.webp" width="478" height="720" loading="lazy" alt="A.I. Ivory in an orange hoodie and headphones, holding a coffee mug"><h3>Cozy</h3><p>Late-night edit mode.</p></div>
+    <div class="fit"><img src="assets/mascot/sport.webp" width="533" height="720" loading="lazy" alt="A.I. Ivory jogging in an orange windbreaker and headband"><h3>Sport</h3><p>Always in motion.</p></div>
+    <div class="fit"><img src="assets/mascot/pro.webp" width="552" height="720" loading="lazy" alt="A.I. Ivory in a burnt-orange blazer and black turtleneck, carrying a tablet"><h3>Pro</h3><p>Pitch-day ready.</p></div>
+    <div class="fit"><img src="assets/mascot/grad.webp" width="577" height="720" loading="lazy" alt="A.I. Ivory in an orange graduation gown, tossing a cap and holding a diploma"><h3>Grad</h3><p>Leveled up.</p></div>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <div class="kicker">How it works</div>
