@@ -82,6 +82,15 @@
   item("share","Share", null, openShare);
   d.body.appendChild(bar); d.body.classList.add("has-easy-bar");
 
+  /* ---- back to top: appears once you've scrolled down ---- */
+  var up = el("button","easy-top",'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>');
+  up.type = "button"; up.setAttribute("aria-label","Back to the top of this page");
+  var upTxt = el("span"); upTxt.textContent = "Top"; up.appendChild(upTxt);
+  up.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); var h = d.querySelector("h1"); if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } });
+  d.body.appendChild(up);
+  function onScroll(){ up.classList.toggle("on", window.scrollY > 600); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
   /* ---- read aloud on [data-read] ---- */
   if ("speechSynthesis" in window) {
     var current = null;
