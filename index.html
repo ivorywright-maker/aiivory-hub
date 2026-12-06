@@ -59,20 +59,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
 .mascot-hero{width:100%;max-width:380px;height:auto;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.fits{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
-.fit{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;transition:transform .2s,border-color .2s}
-.fit:hover{transform:translateY(-4px);border-color:var(--accent)}
-.fit img{width:100%;height:220px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
-.fit h3{font-size:17px;margin-top:12px}
-.fit p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.bot{flex:none;height:230px;width:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.signup{position:relative}
+.bot-peek{position:absolute;right:36px;top:-104px;height:170px;width:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:reduce){.mascot-hero{animation:none}}
-@media (max-width:900px){.fits{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:800px){.steps{grid-template-columns:1fr}.signup{grid-template-columns:1fr;padding:28px}.o{grid-template-columns:1fr}.navl a.hide{display:none}.hero-grid{grid-template-columns:1fr}.mascot-hero{max-width:240px;grid-row:1}}
-@media (max-width:520px){.fits{grid-template-columns:repeat(2,1fr)}.fit img{height:170px}}
+@media (max-width:800px){.steps{grid-template-columns:1fr}.signup{grid-template-columns:1fr;padding:28px}.o{grid-template-columns:1fr}.navl a.hide{display:none}.hero-grid{grid-template-columns:1fr}.mascot-hero{max-width:240px;grid-row:1}.sec-head{flex-direction:column-reverse;align-items:flex-start;gap:12px}.bot{height:150px}.bot-peek{height:120px;right:18px;top:-74px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span style="color:var(--accent)">Hub</span></a><div class="navl"><a href="#meet" class="hide">Meet Ivory</a><a href="#free">Free</a><a href="shop.html">Shop</a><a href="#about" class="hide">About</a></div></nav></header>
+<header><nav class="wrap"><a class="logo" href="./">A.I. Ivory <span style="color:var(--accent)">Hub</span></a><div class="navl"><a href="#free">Free</a><a href="shop.html">Shop</a><a href="#about" class="hide">About</a></div></nav></header>
 
 <div class="hero"><div class="glow"></div><div class="wrap hero-grid">
   <div>
@@ -84,22 +80,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <img class="mascot-hero" src="assets/mascot/main.webp" width="837" height="1000" alt="A.I. Ivory, a friendly ivory-white robot with a black visor and glowing smiling eyes, waving hello">
 </div></div>
 
-<section id="meet"><div class="wrap">
-  <div class="kicker">Meet the mascot</div>
-  <h2>Say hi to A.I. Ivory.</h2>
-  <p class="lead">The face of the hub. Same little robot, different fit for whatever we're making today.</p>
-  <div class="fits">
-    <div class="fit"><img src="assets/mascot/campus.webp" width="588" height="720" loading="lazy" alt="A.I. Ivory in an orange varsity jacket and backpack, waving"><h3>Campus</h3><p>Class, then content.</p></div>
-    <div class="fit"><img src="assets/mascot/cozy.webp" width="478" height="720" loading="lazy" alt="A.I. Ivory in an orange hoodie and headphones, holding a coffee mug"><h3>Cozy</h3><p>Late-night edit mode.</p></div>
-    <div class="fit"><img src="assets/mascot/sport.webp" width="533" height="720" loading="lazy" alt="A.I. Ivory jogging in an orange windbreaker and headband"><h3>Sport</h3><p>Always in motion.</p></div>
-    <div class="fit"><img src="assets/mascot/pro.webp" width="552" height="720" loading="lazy" alt="A.I. Ivory in a burnt-orange blazer and black turtleneck, carrying a tablet"><h3>Pro</h3><p>Pitch-day ready.</p></div>
-    <div class="fit"><img src="assets/mascot/grad.webp" width="577" height="720" loading="lazy" alt="A.I. Ivory in an orange graduation gown, tossing a cap and holding a diploma"><h3>Grad</h3><p>Leveled up.</p></div>
-  </div>
-</div></section>
-
 <section><div class="wrap">
-  <div class="kicker">How it works</div>
-  <h2>Saw a video? Comment the keyword.</h2>
+  <div class="sec-head"><div><div class="kicker">How it works</div>
+  <h2>Saw a video? Comment the keyword.</h2></div><img class="bot" src="assets/mascot/campus.webp" width="588" height="720" loading="lazy" alt="A.I. Ivory in an orange varsity jacket and backpack, waving"></div>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Comment the word</h3><p>Every A.I. Ivory video ends with a keyword, like FILM or CLAUDE. Comment it on Instagram, TikTok or YouTube.</p></div>
     <div class="step"><div class="n">2</div><h3>Check your DMs</h3><p>You'll get a message with the free resource. On YouTube, the link is in the description and pinned comment.</p></div>
@@ -108,22 +91,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <section id="free"><div class="wrap">
-  <div class="kicker">Free</div>
+  <div class="sec-head"><div><div class="kicker">Free</div>
   <h2>Free resources</h2>
-  <p class="lead">Each one is the full version of something from a video. No fluff, all of it tested on real projects.</p>
+  <p class="lead">Each one is the full version of something from a video. No fluff, all of it tested on real projects.</p></div><img class="bot" src="assets/mascot/cozy.webp" width="478" height="720" loading="lazy" alt="A.I. Ivory in an orange hoodie and headphones, holding a coffee mug"></div>
   <div class="res" id="res"></div>
 </div></section>
 
 <section id="learn"><div class="wrap">
-  <div class="kicker">Go deeper</div>
+  <div class="sec-head"><div><div class="kicker">Go deeper</div>
   <h2>Packs & courses</h2>
-  <p class="lead">Built from the questions people DM me most. Email subscribers hear about each one first.</p>
+  <p class="lead">Built from the questions people DM me most. Email subscribers hear about each one first.</p></div><img class="bot" src="assets/mascot/grad.webp" width="577" height="720" loading="lazy" alt="A.I. Ivory in an orange graduation gown, tossing a cap and holding a diploma"></div>
   <div class="offers" id="offers"></div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <div class="kicker">About</div>
-  <h2>Who's behind A.I. Ivory</h2>
+  <div class="sec-head"><div><div class="kicker">About</div>
+  <h2>Who's behind A.I. Ivory</h2></div><img class="bot" src="assets/mascot/pro.webp" width="552" height="720" loading="lazy" alt="A.I. Ivory in a burnt-orange blazer and black turtleneck, carrying a tablet"></div>
   <div class="steps" style="grid-template-columns:1.4fr 1fr">
     <div class="step"><h3>Ivory Wright</h3><p>I'm a Virtual Production Producer with 20+ years in digital media. By day I run an xR studio with LED walls, Unreal sets and camera tracking. A.I. Ivory is where I share how I actually use Claude and AI tools to plan, write, design and make short films, so you can do the same.</p></div>
     <div class="step"><h3>What you'll find here</h3><p>Free guides you can use today, packs and courses when you want to go deeper, and new workflows every week. Everything is built from real projects, not theory.</p></div>
@@ -132,6 +115,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section id="signup"><div class="wrap">
   <div class="signup">
+    <img class="bot-peek" src="assets/mascot/sport.webp" width="533" height="720" loading="lazy" alt="A.I. Ivory jogging in an orange windbreaker and headband">
     <div><div class="kicker">The A.I. Ivory list</div><h2 style="font-size:clamp(28px,3.6vw,42px)">One useful AI workflow a week.</h2><p class="lead">Free starter kit when you join: the Claude Projects setup I use plus 10 creator prompts.</p></div>
     <div id="signup-box"></div>
   </div>
